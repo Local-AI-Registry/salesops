@@ -1209,6 +1209,77 @@ body.ob-in .mypay[hidden]{display:none!important}
 .tc details.more,.tc details.tadv{max-width:none;margin-left:0;margin-right:0;color:inherit;font-size:inherit;border-top:0}
 .tc details.more{padding-top:0}
 @media (max-width:760px){.tc details.more{border-top:1px solid #E4E8EE;padding-top:10px;margin-top:12px}}
+
+/* sent checklist */
+.tc .sentt{font-weight:700;color:#0B1A2E;font-size:17px;margin:0}
+.tc .sentlist{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;text-align:left;width:100%}
+.tc .sentlist li{display:flex;gap:10px;align-items:flex-start;background:#F6F8FB;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45;color:#3A4456}
+.tc .sentlist li i{flex:none;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;margin-top:1px;background:#1E8E3E;color:#fff}
+.tc .sentlist li.no i{background:#C2410C}.tc .sentlist li.na i{background:#C9CED6}
+/* footer buttons: same size, side by side */
+.tc .invft .b,.tc .invft .cta{height:50px;min-height:50px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-size:15px;box-sizing:border-box;margin:0;line-height:1}
+#ianother:not([hidden]){flex:1}#idone:not([hidden]){flex:1}
+/* texts thread */
+.thread{display:flex;flex-direction:column;gap:8px;background:#F6F8FB;border-radius:16px;padding:14px;margin:6px 0}
+.bub{max-width:82%;display:flex;flex-direction:column}
+.bub p{margin:0;padding:9px 13px;border-radius:18px;font-size:14px;line-height:1.4;white-space:normal;word-break:break-word}
+.bub time{font-size:11px;color:#8C94A3;margin-top:3px}
+.bub.out{align-self:flex-end;align-items:flex-end}.bub.out p{background:#1F7BFF;color:#fff;border-bottom-right-radius:6px}
+.bub.out.fail p{background:#FBE3DA;color:#8A2C0D}
+.bub.in{align-self:flex-start}.bub.in p{background:#E6E8EC;color:#0B1A2E;border-bottom-left-radius:6px}
+.bub .card{display:block;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.35);font-size:12px;font-weight:600}
+/* danger + canceled section */
+.b.danger{color:#B42318;border-color:#F3C7C0}.b.danger.sure,.b.kill.sure{background:#B42318;color:#fff;border-color:#B42318}
+details.trash{max-width:none!important;margin:18px 0 0!important;border-top:1px solid #ECEEF2;padding-top:12px}
+details.trash summary{cursor:pointer;font-weight:600;color:#6B7280;font-size:14px}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #F0F1F4}
+.trow b{display:block;color:#4B5563}.trow span{font-size:13px;color:#8C94A3}
+.trow .tact{display:flex;gap:8px}
+.tc .sent .sentlist{align-self:stretch;width:auto}
+.tc .sent .sentlist li{padding:12px 14px;margin:0;width:auto;max-width:none;display:flex}
+.tc .sent .sentlist li::before,.tc .sent .sentlist li::marker{content:none;display:none}
+.tc .sent .sentlist li span{flex:1;min-width:0;display:block}
+.tc .sent .sentlist,.tc .sent .sentlist li,.tc .sent>*{flex:none}
+/* insights */
+.ins{border-radius:14px;padding:12px 14px;margin:12px 0 0;border:1px solid}
+.ins b{display:block;font-size:15px;margin-bottom:2px}.ins p{margin:0;font-size:14px;line-height:1.45;color:#3A4456}
+.ins.green{background:#EEF7F0;border-color:#BFE3C9}.ins.green b{color:#17703A}
+.ins.amber{background:#FFF6E8;border-color:#F5D9A8}.ins.amber b{color:#9A5B00}
+.ins.red{background:#FDEDEA;border-color:#F3C7C0}.ins.red b{color:#B42318}
+.ins.blue{background:#EEF3FF;border-color:#C9D7FB}.ins.blue b{color:#1F4FE0}
+.ins.gray{background:#F4F5F7;border-color:#E3E6EB}.ins.gray b{color:#4B5563}
+.rins{margin:10px 0 0;font-size:14px;line-height:1.45;color:#3A4456;padding:8px 12px;border-radius:10px;border-left:3px solid}
+.rins b{font-weight:700}
+.rins.green{background:#F3FAF5;border-color:#2E9E5B}.rins.green b{color:#17703A}
+.rins.amber{background:#FFF9EF;border-color:#E6A23C}.rins.amber b{color:#9A5B00}
+.rins.red{background:#FEF3F1;border-color:#D9442F}.rins.red b{color:#B42318}
+.rins.blue{background:#F3F6FF;border-color:#1F4FE0}.rins.blue b{color:#1F4FE0}
+.rins.gray{background:#F6F7F9;border-color:#C9CED6}.rins.gray b{color:#4B5563}
+.cta.sm{height:40px;padding:0 18px;font-size:14px;display:inline-flex;align-items:center;border-radius:999px}
+/* where they stopped */
+.peek{border:1px solid #E3E6EB;border-radius:14px;overflow:hidden;background:#fff;margin-top:8px;box-shadow:0 6px 20px rgba(11,26,46,.08)}
+.peek.ph{max-width:240px;margin-left:auto;margin-right:auto;border-radius:24px}
+.pbar{display:flex;align-items:center;gap:5px;padding:8px 10px;background:#F4F5F7;border-bottom:1px solid #E3E6EB;font-size:12px;color:#4B5563}
+.pbar i{width:8px;height:8px;border-radius:50%;background:#D5D9DF;flex:none}.pbar span{margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pwin{position:relative;overflow:hidden}.pwin iframe{border:0;transform-origin:0 0;pointer-events:none;display:block}
+/* journey */
+.jour{list-style:none;margin:6px 0 0;padding:0 0 0 14px;border-left:2px solid #E3E6EB}
+.jour li{position:relative;padding:6px 0 10px 10px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.jour li::before{content:"";position:absolute;left:-21px;top:11px;width:12px;height:12px;border-radius:50%;background:#1F4FE0;border:2px solid #fff;box-shadow:0 0 0 1px #1F4FE0}
+.jour li b{font-size:15px;color:#0B1A2E}.jour li span{font-size:13px;color:#6B7280}
+.jour li.stop::before{background:#FF5A3C;box-shadow:0 0 0 1px #FF5A3C}
+.jour li em{font-style:normal;font-size:12px;font-weight:700;color:#FF5A3C;background:#FFEDE8;padding:2px 8px;border-radius:999px}
+.chips2{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips2 li{background:#F4F5F7;border-radius:999px;padding:6px 12px;font-size:13px;color:#3A4456}
+.cp{margin:6px 0 0;padding:8px 12px;border-left:3px solid #D9442F;background:#FEF6F4;font-size:13px;color:#3A4456;border-radius:0 8px 8px 0}
+.offer{display:flex;flex-direction:column;gap:2px;background:#F6F8FB;border-radius:12px;padding:12px 14px;margin-top:6px}
+.offer b{color:#0B1A2E}.offer span{font-size:14px;color:#4B5563}
+details.log{max-width:none!important;margin:20px 0 0!important}
+details.log summary{cursor:pointer;font-weight:600;color:#4B5563}
+.tc .ract{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tc .ract>*{height:42px;min-height:42px;padding-top:0;padding-bottom:0;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0}
+.tc .ract select{padding:0 34px 0 14px}
+@media (max-width:760px){.tc .ract>*{flex:1 1 0}}
 </style>
 </head>
 <body>
@@ -1296,8 +1367,7 @@ body.ob-in .mypay[hidden]{display:none!important}
             <div class="sent" id="sent">
               <span class="bigok">&#10003;</span>
               <p class="sentt" id="sentmsg"></p>
-              <a class="cta txt" id="sendtext" href="#" hidden>Text <span id="sentfirst"></span> now</a>
-              <button type="button" class="b" id="copylink">Copy their link</button>
+              <ul class="sentlist" id="sentlist"></ul>
             </div>
           </div>
 
@@ -1306,7 +1376,7 @@ body.ob-in .mypay[hidden]{display:none!important}
             <button type="button" class="b" id="iback">Back</button>
             <button type="button" class="cta" id="inext">Next</button>
             <button type="submit" class="cta" id="ibtn" hidden>Send their onboarding package</button>
-            <button type="button" class="b" id="ianother" hidden>Invite someone else</button>
+            <button type="button" class="b" id="ianother" hidden>Invite another</button>
             <button type="button" class="cta" id="idone" hidden>Done</button>
           </div>
           </div>
@@ -1342,6 +1412,7 @@ body.ob-in .mypay[hidden]{display:none!important}
           </div>
         </div>
         <div id="rows"></div>
+        <details class="trash" id="trash" hidden><summary>Canceled invites (<span id="trashn">0</span>)</summary><p class="cs">Their links no longer work. Restore brings them back. Delete forever removes them and their activity.</p><div id="trashrows"></div></details>
         <p class="empty" id="empty" hidden>No one here yet. Send your first invite above.</p>
       </div>
     </div>
