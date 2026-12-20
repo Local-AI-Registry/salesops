@@ -1914,6 +1914,15 @@ body.ib-on{background:#F4F5F7;overflow:hidden}
 .ibr .ctaw{flex-direction:row-reverse;align-items:center;gap:10px;margin:0;align-self:center}
 .ibr .ctaw>*{margin:0!important;transform:none!important}
 .ibr .capnote{white-space:nowrap}
+
+.aic{margin-bottom:16px}.aisub{font-size:14px;color:#5B6675;line-height:1.5;margin:6px 0 14px}
+.aigrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.aigrid div{background:#F4F6FB;border-radius:14px;padding:14px}.aigrid b{display:block;font:700 24px/1.1 var(--head);color:var(--ink)}.aigrid span{font-size:12px;color:#5B6675}
+.aigrid .low b{color:#B3261E}
+.aierr{background:#FDEDEA;color:#B42318;border-radius:12px;padding:10px 12px;font-size:14px;margin:12px 0 0}
+.aitop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.aitop label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
+.aimoney{display:inline-flex;align-items:center;border:1px solid rgba(11,26,46,.14);border-radius:999px;padding:0 14px;height:44px}.aimoney input{border:0;outline:0;width:80px;font:600 16px var(--text);margin-left:4px}
+.aitop .cta{height:44px;padding:0 20px;border:0;border-radius:999px;margin:0}.aitop .dsave{height:44px;padding:0 18px;border:1px solid rgba(11,26,46,.14);border-radius:999px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+@media (max-width:700px){.aigrid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -2032,6 +2041,14 @@ body.ib-on{background:#F4F5F7;overflow:hidden}
 
     <div class="ibview ibpipe" id="vpipe" hidden>
       <div class="wrap wide">
+        <div class="card aic" id="aic">
+          <h2 class="ch">AI credit</h2>
+          <p class="aisub">Gemini runs Marcus's replies, suggested replies and the AI check in Near me. Google doesn't share the balance, so this is our estimate from every call we make. You'll get an email when it's 10 days from running out.</p>
+          <div class="aigrid"><div><b id="ai-bal">&ndash;</b><span>Estimated balance</span></div><div><b id="ai-day">&ndash;</b><span>Spend per day (last 7 days)</span></div><div><b id="ai-left">&ndash;</b><span>Runs out</span></div><div><b id="ai-calls">&ndash;</b><span>AI calls this week</span></div></div>
+          <p class="aierr" id="ai-err" hidden></p>
+          <form class="aitop" id="aitop"><label>I just added<span class="aimoney">$<input id="ai-usd" type="number" inputmode="decimal" min="1" step="1" placeholder="25"></span></label><button type="submit" class="cta">Log top-up</button><a class="dsave" href="https://aistudio.google.com/projects" target="_blank" rel="noopener">Top up in AI Studio</a></form>
+          <p class="aisub" id="ai-auto"></p>
+        </div>
         <div class="card pipe">
           <h2 class="ch">Pipeline</h2>
           <div class="kpis">
@@ -2056,7 +2073,7 @@ body.ib-on{background:#F4F5F7;overflow:hidden}
 
 </script>
 <script src="join/terms.js?v=f5789a3b"></script>
-<script src="team.js?v=d01b2195"></script>
+<script src="team.js?v=0b0be1d6"></script>
 <script>/* LAIR open tracking */(function(){var team=false;try{if(/[?&]team=1/.test(location.search))localStorage.setItem('lair_team','1');team=localStorage.getItem('lair_team')==='1';}catch(e){}if(team||location.hostname.indexOf('localairegistry.com')<0)return;var s='salesops-team';try{(new Image()).src='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec?p='+encodeURIComponent(s)+'&e=open&t='+(+new Date());}catch(e){}})();</script>
 </body>
 </html>
