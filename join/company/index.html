@@ -1563,6 +1563,25 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 .brow.me{border-color:var(--blue);background:var(--blueT)}
 .brow span{flex:1}.brow b{display:block;color:var(--ink)}.brow em{display:block;font-style:normal;font-size:13px;color:var(--mute)}
 .brow strong{font:800 20px/1 var(--head);color:var(--blue)}
+/* install guide v2 */
+.pinst.at-top{align-items:flex-start;padding-top:64px}.pinst.at-bottom{align-items:flex-end;padding-bottom:96px}
+.parrow{position:fixed;left:50%;width:44px;height:44px;margin-left:-22px;color:#fff;animation:pbob 1.1s ease-in-out infinite}
+.pinst.at-top .parrow{top:10px;transform:rotate(180deg)}.pinst.at-bottom .parrow{bottom:34px}
+.parrow svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pbob{50%{translate:0 8px}}
+.pinst.at-top .parrow{animation-name:pbobu}@keyframes pbobu{50%{translate:0 -8px}}
+.pihead{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.pihead img{border-radius:14px;box-shadow:0 2px 10px rgba(11,26,46,.15);flex:none}
+.pihead b{display:block;font:600 19px/1.25 var(--text);color:var(--ink)}
+.pihead em{display:block;font-style:normal;font-size:14px;color:var(--mute);margin-top:3px}
+.psteps2{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:10px}
+.psteps2 li{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:14px;padding:12px}
+.psteps2 .pn{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 13px/1 var(--head)}
+.psteps2 .pg{flex:none;width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--blue);box-shadow:0 1px 3px rgba(11,26,46,.12)}
+.psteps2 .pg svg{width:24px;height:24px;fill:currentColor}.psteps2 .pg svg.st{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.psteps2 .pt{font-size:15.5px;line-height:1.35;color:var(--ink)}.psteps2 .pt b{display:inline;font:inherit;font-weight:700}
+.ptog{width:36px;height:22px;border-radius:99px;background:#34C759;position:relative}.ptog i{position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+.pib .cta,.pib .dsave{width:100%;margin-top:6px}
 </style>
 </head>
 <body>
