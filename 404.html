@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a call | Local AI Registry</title><meta name="robots" content="noindex">
+<meta property="og:title" content="Book a call with Local AI Registry"><meta property="og:description" content="Get your practice named by AI. Guaranteed.">
+<style>body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:#0B1A2E;display:grid;place-items:center;min-height:100vh;background:#fff}p{color:#5a6474}</style></head>
+<body><div style="text-align:center;padding:24px"><p id="m">Taking you to the booking page...</p></div>
+<script>
+(function () {
+  var m = location.pathname.match(/^\/r\/([A-Za-z0-9]{3,20})\/?$/);
+  var FALL = 'https://calendly.com/d/dwc3-qxv-5gg/steve-aneesh';
+  if (!m) { document.getElementById('m').innerHTML = 'That page doesn\'t exist. <a href="https://localairegistry.com">Go to Local AI Registry</a>'; document.title = 'Not found'; return; }
+  var done = false, go = function (u) { if (done) return; done = true; location.replace(u || FALL); };
+  setTimeout(function () { go(FALL); }, 3500);
+  fetch('https://wuizvwjkxszawqvutceu.supabase.co/functions/v1/lair/ob-r?c=' + encodeURIComponent(m[1]) + '&ref=' + encodeURIComponent(document.referrer || ''))
+    .then(function (r) { return r.json(); }).then(function (j) { go(j.url); }).catch(function () { go(FALL); });
+})();
+</script></body></html>
