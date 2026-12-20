@@ -1113,9 +1113,11 @@ body.ob-signed .bar{display:none}
 .sgaddr .addrs{top:72px}
 .sgaddr input{width:100%;box-sizing:border-box}
 .addrs button.act{background:#E8EEFD;color:var(--ink)}
+body.ob-wait main,body.ob-wait .close,body.ob-wait section{visibility:hidden}
 </style>
 </head>
 <body>
+<script>(function(){try{var q=new URLSearchParams(location.search),t=q.get('t'),pv=q.get('pv')==='1'||(sessionStorage.getItem('ob_pv')==='1'&&(!t||t===sessionStorage.getItem('ob_pvt')));if(!t)t=pv?sessionStorage.getItem('ob_pvt'):localStorage.getItem('ob_t');if(!t||q.get('team')==='1')return;var b=document.body,s=JSON.parse(localStorage.getItem('ob_state')||'{}');b.classList.add('ob-tok');if(s.t===t){b.classList.add('ob-in',s.w2?'ob-w2':'ob-1099');if(s.signed)b.classList.add('ob-signed');}else{b.classList.add('ob-wait');setTimeout(function(){b.classList.remove('ob-wait');},2500);}}catch(e){}})();</script>
 <div class="bar"><b>NOW HIRING</b>Lumis Cognition and Local AI Registry. Paid on what you bring in, every month it&nbsp;stays.</div>
 <div class="nav">
   <a class="lumis" href="../"><svg viewBox="14 10 76 76" aria-hidden="true"><path d="M14 86 L14 10 L39.3 35.3 L38 62 L64.7 60.7 L90 86 Z" fill="#1F4FE0"/><path d="M14 86 L14 66 L34 86 Z" fill="#FF5A3C"/></svg>Lumis Cognition</a>
@@ -1132,7 +1134,7 @@ body.ob-signed .bar{display:none}
 <section class="sec" style="padding-top:clamp(40px,6vw,72px)">
   <div class="wrap">
     <div class="t rv">
-      <a class="back" href="../">&#8592; Team hub</a>
+      <a class="back" href="../">&#8592; <span data-backlbl>Your package</span></a>
       <span class="eye" style="display:flex;justify-content:center">About the company</span>
       <h1 class="ob-anon-only"><span class="g">Two companies.</span> <span class="nw">One&nbsp;team.</span></h1>
       <h1 class="ob-only"><span class="g">Welcome to the team,</span> <span class="nw"><span data-ob="first"></span>.</span></h1>
@@ -1268,7 +1270,7 @@ body.ob-signed .bar{display:none}
         <a class="lmc" href="https://lumiscognition.com" target="_blank" rel="noopener"><svg viewBox="14 10 76 76" aria-hidden="true"><path d="M14 86 L14 10 L39.3 35.3 L38 62 L64.7 60.7 L90 86 Z" fill="#1F4FE0"/><path d="M14 86 L14 66 L34 86 Z" fill="#FF5A3C"/></svg><span><b>Lumis Cognition</b><em>Big brands</em></span><i>lumiscognition.com &#8599;</i></a>
       </div>
     </div>
-    <div class="morel dk"><a href="../">&#8592; Team hub</a><a href="../compensation/">Compensation &#8594;</a><a href="../playbook/">Sales Training 101 &#8594;</a></div>
+    <div class="morel dk"><a href="../">&#8592; <span data-backlbl>Your package</span></a><a href="../compensation/">How you get paid &#8594;</a><a class="ob-signed-only" href="../playbook/">Sales Training 101 &#8594;</a></div>
   </div>
 </section>
 </main>
@@ -1277,7 +1279,7 @@ body.ob-signed .bar{display:none}
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll('.rv,.an').forEach(function(el){io.observe(el)})})();
 </script>
 <script src="../terms.js?v=f5789a3b"></script>
-<script src="../ob.js?v=eff29e94"></script>
+<script src="../ob.js?v=28367ee5"></script>
 <script>/* LAIR open tracking */(function(){var team=false;try{if(/[?&]team=1/.test(location.search))localStorage.setItem('lair_team','1');team=localStorage.getItem('lair_team')==='1';}catch(e){}if(team||location.hostname.indexOf('localairegistry.com')<0)return;var s='salesops-join-company';try{(new Image()).src='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec?p='+encodeURIComponent(s)+'&e=open&t='+(+new Date());}catch(e){}})();</script>
 </body>
 </html>

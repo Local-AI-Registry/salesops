@@ -1113,9 +1113,11 @@ body.ob-signed .bar{display:none}
 .sgaddr .addrs{top:72px}
 .sgaddr input{width:100%;box-sizing:border-box}
 .addrs button.act{background:#E8EEFD;color:var(--ink)}
+body.ob-wait main,body.ob-wait .close,body.ob-wait section{visibility:hidden}
 </style>
 </head>
 <body>
+<script>(function(){try{var q=new URLSearchParams(location.search),t=q.get('t'),pv=q.get('pv')==='1'||(sessionStorage.getItem('ob_pv')==='1'&&(!t||t===sessionStorage.getItem('ob_pvt')));if(!t)t=pv?sessionStorage.getItem('ob_pvt'):localStorage.getItem('ob_t');if(!t||q.get('team')==='1')return;var b=document.body,s=JSON.parse(localStorage.getItem('ob_state')||'{}');b.classList.add('ob-tok');if(s.t===t){b.classList.add('ob-in',s.w2?'ob-w2':'ob-1099');if(s.signed)b.classList.add('ob-signed');}else{b.classList.add('ob-wait');setTimeout(function(){b.classList.remove('ob-wait');},2500);}}catch(e){}})();</script>
 <div class="bar"><b>NOW HIRING</b>Lumis Cognition and Local AI Registry. Paid on what you bring in, every month it&nbsp;stays.</div>
 <div class="nav">
   <a class="lumis" href="./"><svg viewBox="14 10 76 76" aria-hidden="true"><path d="M14 86 L14 10 L39.3 35.3 L38 62 L64.7 60.7 L90 86 Z" fill="#1F4FE0"/><path d="M14 86 L14 66 L34 86 Z" fill="#FF5A3C"/></svg>Lumis Cognition</a>
@@ -1265,7 +1267,7 @@ body.ob-signed .bar{display:none}
   <div class="wrap">
     <div class="t rv">
       <p class="obhello ob-only">Welcome, <span data-ob="first">friend</span>.</p>
-      <span class="pill"><i><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="ob-anon-only">Team hub &#183; Start here</span><span class="ob-only">Your onboarding package</span></span>
+      <span class="pill"><i><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="ob-anon-only">Your onboarding package &#183; Start here</span><span class="ob-only">Your onboarding package</span></span>
       <h1 style="margin-top:22px"><span class="g">Two companies.</span> <span class="nw">One&nbsp;flywheel.</span></h1>
       <p class="sub">Local AI Registry gets local businesses named by AI. Lumis Cognition helps big brands see where demand is. Each one feeds the other, and you earn on&nbsp;both.</p>
       <ul class="perks"><li>Uncapped commission</li><li>No territories</li><li>No quota</li><li>Residuals for&nbsp;life</li></ul>
@@ -1337,7 +1339,7 @@ body.ob-signed .bar{display:none}
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll('.rv,.an').forEach(function(el){io.observe(el)})})();
 </script>
 <script src="terms.js?v=f5789a3b"></script>
-<script src="ob.js?v=eff29e94"></script>
+<script src="ob.js?v=28367ee5"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script src="rep.js?v=e04112d9" defer></script>
 <script>/* LAIR open tracking */(function(){var team=false;try{if(/[?&]team=1/.test(location.search))localStorage.setItem('lair_team','1');team=localStorage.getItem('lair_team')==='1';}catch(e){}if(team||location.hostname.indexOf('localairegistry.com')<0)return;var s='salesops-join';try{(new Image()).src='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec?p='+encodeURIComponent(s)+'&e=open&t='+(+new Date());}catch(e){}})();</script>
