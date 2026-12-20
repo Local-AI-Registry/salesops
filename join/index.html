@@ -1427,7 +1427,7 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 .dsheet{position:fixed;inset:0;z-index:90;background:rgba(11,26,46,.4);display:flex;align-items:flex-end;justify-content:center}
 .dsheet[hidden]{display:none}
 .dsh{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px}
-.dsh b{font:700 13px/1 var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);padding:6px 6px 10px}
+.dsh b{font:700 13px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);padding:6px 6px 10px}
 .dsh a{display:block;padding:15px 12px;border-radius:12px;text-decoration:none;color:var(--ink);font:600 17px/1.2 var(--text)}
 .dsh a:active,.dsh a:hover{background:#F1F3F6}
 .dsh .dsave{margin-top:8px}
@@ -1448,7 +1448,7 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 /* leads */
 .lfun{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}
 .lfun div{background:var(--paper);border-radius:14px;padding:14px 10px;text-align:center}
-.lfun b{display:block;font:800 30px/1 var(--label);color:var(--ink)}
+.lfun b{display:block;font:800 30px/1 var(--head);color:var(--ink)}
 .lfun span{display:block;margin-top:6px;font-size:12.5px;color:var(--mute);line-height:1.25}
 .ladd{margin:0 0 18px;max-width:none!important}
 .ladd summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
@@ -1499,7 +1499,7 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 .tbar{height:8px;background:rgba(255,255,255,.15);border-radius:99px;margin:14px 0 18px;overflow:hidden}.tbar i{display:block;height:100%;background:linear-gradient(90deg,#1F4FE0,#7C9BFF);border-radius:99px}
 .trk2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px}
 .tlv{display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px 10px 44px;position:relative;font-weight:600;font-size:14px;color:#fff}
-.tlv i{position:absolute;left:10px;top:10px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--label);font-style:normal;background:rgba(255,255,255,.12);color:#C9D2E0}
+.tlv i{position:absolute;left:10px;top:10px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--head);font-style:normal;background:rgba(255,255,255,.12);color:#C9D2E0}
 .tlv.on i{background:#2F9E6E;color:#fff}
 .tlv em{font-style:normal;font-weight:400;font-size:12.5px;color:#9AA6BA}
 .trank .cta{background:#fff;color:var(--ink)}
@@ -1510,7 +1510,7 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 .tart{display:block;background:var(--paper);padding:10px 10px 4px}
 .tart .tsv{display:block;width:100%;height:auto}
 .tmeta{display:flex;flex-direction:column;gap:5px;padding:14px 16px 16px}
-.tmeta em{font:700 11.5px/1 var(--label);letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--blue)}
+.tmeta em{font:700 11.5px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--blue)}
 .tmeta b{font-size:17.5px;color:var(--ink);line-height:1.25}
 .tmeta>span{font-size:14px;color:var(--mute);line-height:1.4}
 .tst{align-self:flex-start;margin-top:6px;font:600 12.5px/1 var(--text);padding:6px 10px;border-radius:99px;background:#F1F3F6;color:var(--mute)}
@@ -1527,7 +1527,7 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 .tmod{position:fixed;inset:0;z-index:110;background:rgba(11,26,46,.5);display:flex;align-items:center;justify-content:center;padding:16px}
 .tbox{background:#fff;border-radius:22px;width:100%;max-width:680px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden}
 .thd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px 10px}
-.thd em{display:block;font:700 11.5px/1 var(--label);letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--blue);margin-bottom:5px}
+.thd em{display:block;font:700 11.5px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--blue);margin-bottom:5px}
 .thd b{font-size:17px;color:var(--ink)}
 .tx{border:0;background:#F1F3F6;width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;color:var(--ink);cursor:pointer;flex:none}
 .tprog{height:4px;background:#EEF1F6}.tprog i{display:block;height:100%;background:var(--blue);transition:width .3s}
@@ -1536,21 +1536,21 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 .tbody p{margin:0 0 12px;font-size:16.5px;color:var(--body)}
 .tillo{background:var(--paper);border-radius:16px;padding:10px;margin:0 0 16px}.tillo .tsv{display:block;width:100%;height:auto}
 .tstat{display:flex;gap:16px;align-items:center;background:var(--blueT);border-radius:16px;padding:16px;margin:6px 0 12px}
-.tstat b{font:800 clamp(30px,6vw,40px)/1 var(--label);color:var(--blue);flex:none}
+.tstat b{font:800 clamp(30px,6vw,40px)/1 var(--head);color:var(--blue);flex:none}
 .tstat span{font-size:15px;color:var(--ink);line-height:1.4}.tstat em{display:block;font-style:normal;font-size:12.5px;color:var(--mute);margin-top:4px}
 .tsay{border-left:3px solid var(--coral);padding:4px 0 4px 14px;margin:8px 0 4px;font:500 20px/1.35 'Cormorant',Georgia,serif;color:var(--ink)}
-.tsay span{display:block;font:700 11.5px/1 var(--label);letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin-bottom:6px}
+.tsay span{display:block;font:700 11.5px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin-bottom:6px}
 .tflips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:4px 0 14px}
 .tflip{position:relative;min-height:150px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
 .tflip .tf1{display:flex;flex-direction:column;justify-content:center;height:100%;gap:8px}
-.tflip .tf1 b{font:800 34px/1 var(--label);color:var(--blue)}.tflip .tf1 em{font-style:normal;font-size:12.5px;color:var(--soft)}
-.tflip .tf2{display:none;font-size:14px;line-height:1.4}.tflip .tf2 b{display:block;font:800 20px/1 var(--label);color:var(--blue);margin-bottom:6px}.tflip .tf2 em{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:6px}
+.tflip .tf1 b{font:800 34px/1 var(--head);color:var(--blue)}.tflip .tf1 em{font-style:normal;font-size:12.5px;color:var(--soft)}
+.tflip .tf2{display:none;font-size:14px;line-height:1.4}.tflip .tf2 b{display:block;font:800 20px/1 var(--head);color:var(--blue);margin-bottom:6px}.tflip .tf2 em{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:6px}
 .tflip.on{background:var(--blueT);border-color:var(--blueT)}.tflip.on .tf1{display:none}.tflip.on .tf2{display:block}
 .thint{font-size:14px!important;color:var(--soft)!important}
 .tans,.tord{display:flex;flex-direction:column;gap:10px}
 .topt{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid #D5DCEA;background:#fff;border-radius:14px;padding:14px 16px;font:500 16px/1.35 var(--text);color:var(--ink);cursor:pointer;min-height:52px}
 .topt:hover:not(:disabled){border-color:var(--blue)}
-.topt i{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #D5DCEA;display:grid;place-items:center;font:700 13px/1 var(--label);font-style:normal;color:var(--blue)}
+.topt i{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #D5DCEA;display:grid;place-items:center;font:700 13px/1 var(--head);font-style:normal;color:var(--blue)}
 .topt.picked i{background:var(--blue);border-color:var(--blue);color:#fff}
 .topt.right{border-color:#2F9E6E;background:#E8F5EE}.topt.wrong{border-color:var(--coral);background:var(--coralT)}
 .topt:disabled{cursor:default}
@@ -1558,9 +1558,10 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 .tft{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .tft .cta:disabled{opacity:.4}
 .tscore{font-size:14px;color:var(--mute)}
-.tres{text-align:center;padding:20px 0}.tpct{display:block;font:800 72px/1 var(--label);color:var(--coral);margin:10px 0}.tres.ok .tpct{color:#2F9E6E}
-.tup{margin:18px auto 0;max-width:380px;background:var(--ink);color:#fff;border-radius:18px;padding:18px}.tup span{display:block;font:700 11.5px/1 var(--label);letter-spacing:.06em;text-transform:uppercase;color:#9FB4F5}.tup b{display:block;font:500 26px/1.2 'Cormorant',Georgia,serif;margin:8px 0 12px}
+.tres{text-align:center;padding:20px 0}.tpct{display:block;font:800 72px/1 var(--head);color:var(--coral);margin:10px 0}.tres.ok .tpct{color:#2F9E6E}
+.tup{margin:18px auto 0;max-width:380px;background:var(--ink);color:#fff;border-radius:18px;padding:18px}.tup span{display:block;font:700 11.5px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:#9FB4F5}.tup b{display:block;font:500 26px/1.2 'Cormorant',Georgia,serif;margin:8px 0 12px}
 @media (max-width:640px){.tmod{padding:0}.tbox{max-height:100vh;height:100%;border-radius:0}.tflips{grid-template-columns:1fr 1fr}}
+.ladd summary::after{display:none!important}
 </style>
 </head>
 <body>
@@ -1668,7 +1669,7 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 
     <!-- MY LINK -->
     <div class="dpane" data-pane="links" hidden>
-      <div class="dhead"><span class="eye">Leads</span><h2><span class="g">Log every lead.</span> Keep the&nbsp;credit.</h2><p>Send this to anyone who should talk to us. It books a call with Aneesh and Steve, and every booking from it is credited to&nbsp;you.</p></div>
+      <div class="dhead"><span class="eye">Leads</span><h2><span class="g">Log every lead.</span> Keep the&nbsp;credit.</h2><p>Anyone you talk to goes here, so the credit is yours. Move each one along as it happens, and the team sees it right&nbsp;away.</p></div>
       <div id="leads"></div>
       <h2 class="dh2">Your booking link</h2>
       <div class="linkcard">
