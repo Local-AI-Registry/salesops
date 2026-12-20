@@ -1562,6 +1562,14 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 .tup{margin:18px auto 0;max-width:380px;background:var(--ink);color:#fff;border-radius:18px;padding:18px}.tup span{display:block;font:700 11.5px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:#9FB4F5}.tup b{display:block;font:500 26px/1.2 'Cormorant',Georgia,serif;margin:8px 0 12px}
 @media (max-width:640px){.tmod{padding:0}.tbox{max-height:100vh;height:100%;border-radius:0}.tflips{grid-template-columns:1fr 1fr}}
 .ladd summary::after{display:none!important}
+.board{margin:26px 0}
+.board h2{margin-bottom:6px}
+.brow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);margin-top:8px}
+.brow i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 14px/1 var(--head);font-style:normal;background:#F1F3F6;color:var(--ink)}
+.brow.r1 i{background:#F6E7B8;color:#7A5A00}.brow.r2 i{background:#E6E9EE}.brow.r3 i{background:#F3DCCB;color:#7A3E12}
+.brow.me{border-color:var(--blue);background:var(--blueT)}
+.brow span{flex:1}.brow b{display:block;color:var(--ink)}.brow em{display:block;font-style:normal;font-size:13px;color:var(--mute)}
+.brow strong{font:800 20px/1 var(--head);color:var(--blue)}
 </style>
 </head>
 <body>
@@ -1619,6 +1627,7 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
           <div class="dmbtns"><a class="cta" data-ob-marcus-sms href="sms:">Text Marcus</a><a class="dsave" data-ob-marcus-card href="https://wuizvwjkxszawqvutceu.supabase.co/functions/v1/lair/ob-vcard">Save contact</a></div>
         </div>
       </div>
+      <div class="board" id="board"></div>
       <div class="dpay">
         <div class="dpl">
           <span class="dkick">Your pay</span>
@@ -1643,7 +1652,7 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 
     <!-- TRAINING -->
     <div class="dpane" data-pane="training" hidden>
-      <div class="dhead"><span class="eye">Training</span><h2><span class="g">Train, test,</span> get&nbsp;certified.</h2><p>Eight short courses with quizzes. Pass them for points, titles and a certificate signed by Steve and&nbsp;Aneesh.</p></div>
+      <div class="dhead"><span class="eye">Training</span><h2><span class="g">Train, test,</span> get&nbsp;certified.</h2><p>Ten short courses with quizzes. Pass them for points, titles and a certificate signed by Steve and&nbsp;Aneesh.</p></div>
       <div id="academy"></div>
       <h2 class="dh2">The handbook</h2>
       <a class="dstart" href="playbook/"><span class="dkick">Start here</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18l18-9 18 9-18 9z" fill="none" stroke="#1F4FE0" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 22v9c0 3 4.5 6 10 6s10-3 10-6v-9M42 18v10" fill="none" stroke="#1F4FE0" stroke-width="2.2" stroke-linecap="round"/><circle cx="42" cy="31" r="2.2" fill="#FF5A3C"/></svg><b>Sales Training&nbsp;101</b><span>How it all works in plain English, what to say, and how to make your first&nbsp;intro.</span><em>Open training &#8594;</em></a>
@@ -1822,8 +1831,8 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 <script src="kit.js?v=319601ee" defer></script>
 <script src="social.js?v=b194b480" defer></script>
 <script src="pay.js?v=35732760" defer></script>
-<script src="training.js?v=19909881" defer></script>
-<script src="rep.js?v=6fbea62f" defer></script>
+<script src="training.js?v=f3a6d8dd" defer></script>
+<script src="rep.js?v=c60c24ab" defer></script>
 <script>/* LAIR open tracking */(function(){var team=false;try{if(/[?&]team=1/.test(location.search))localStorage.setItem('lair_team','1');team=localStorage.getItem('lair_team')==='1';}catch(e){}if(team||location.hostname.indexOf('localairegistry.com')<0)return;var s='salesops-join';try{(new Image()).src='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec?p='+encodeURIComponent(s)+'&e=open&t='+(+new Date());}catch(e){}})();</script>
 </body>
 </html>
