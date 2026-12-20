@@ -935,6 +935,20 @@ body.ob-in .mypay[hidden]{display:none!important}
 .perks{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0;margin:18px 0 0}
 .perks li{background:#EEF3FB;color:#1F4FE0;border-radius:999px;padding:7px 14px 7px 30px;font:600 14px 'Hanken Grotesk',sans-serif;position:relative;white-space:nowrap}
 .perks li:before{content:'';position:absolute;left:11px;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:#1F4FE0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.2 2.2 4.8-4.9' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/9px no-repeat}
+/* Section 11: other business question */
+.disc{margin:8px 0 14px}
+.discq{background:#EEF3FF;border:1px solid #C9D7FB;border-radius:14px;padding:16px 18px;margin:6px 0 12px;font-family:var(--text)}
+.discq>b{display:block;font-size:16px;color:var(--ink)}
+.discq>span{display:block;font-size:14px;color:var(--mute);margin:2px 0 12px}
+.discseg{display:flex;gap:8px;flex-wrap:wrap}
+.discseg button{flex:1 1 140px;height:46px;border-radius:999px;border:1.5px solid #C9D7FB;background:#fff;font:600 15px/1 var(--text);color:var(--ink);cursor:pointer}
+.discseg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.discf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.discf label{display:flex;flex-direction:column;gap:5px;font:600 13px/1.2 var(--text);color:var(--ink)}
+.discf input{height:44px;border:1px solid #D5D9DF;border-radius:10px;padding:0 12px;font:400 15px/1 var(--text);background:#fff}
+@media (max-width:640px){.discf{grid-template-columns:1fr}}
+@media print{.discq{display:none}}
+#disctext.filled{font-weight:inherit}
 </style>
 </head>
 <body>
@@ -956,21 +970,21 @@ body.ob-in .mypay[hidden]{display:none!important}
     <div class="t rv">
       <a class="back" href="../">&#8592; Team hub</a>
       <span class="eye" style="display:flex;justify-content:center">Your agreement</span>
-      <h1><span class="g">The AI Scout</span> <span class="nw">agreement.</span></h1>
-      <p class="sub">This is the template we use for independent sales partners. Read it before you join. Your own copy comes through PandaDoc for&nbsp;signature.</p>
+      <h1><span class="g">Your</span> <span class="nw">agreement.</span></h1>
+      <p class="sub">Your title and pay are already filled in. Read it through, answer section 11, then sign at the&nbsp;bottom.</p>
     </div>
     <div class="docbar rv"><button type="button" class="dlbtn" onclick="window.print()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF</button></div>
-    <article class="letter agr rv" aria-label="Independent Contractor Agreement, AI Scout Program, template">
+    <article class="letter agr rv" aria-label="Independent Contractor Agreement">
       <header class="lh">
         <div class="lhl"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10 L92 86 L64 86 L50 58 L36 86 L8 86 Z" fill="#1F4FE0"/><path d="M50 10 L61 30 L39 30 Z" fill="#FF5A3C"/></svg><div><b>LOCAL AI REGISTRY</b><span>Independent Contractor Agreement</span></div></div>
         <span class="tstamp">Template</span>
       </header>
       <h2 class="agt">Independent Contractor Agreement</h2>
-      <p class="ags">AI Scout Program</p>
+      <p class="ags" data-term="title">Practice Growth Partner</p>
 <p>This Independent Contractor Agreement (this &quot;Agreement&quot;), dated as of the date of the last signature below (the &quot;Effective Date&quot;), is by and between Blind LLC, a Wyoming limited liability company, dba Local AI Registry, located at 9891 Irvine Center Dr, Irvine, CA 92618 (the &quot;Company&quot;) and <span class="fillin">[Contractor Name]</span> (the &quot;Contractor&quot;).</p>
 <p>This Agreement sets forth the terms and conditions whereby the Contractor agrees to provide certain services (as described in Schedule 1) (the &quot;Services&quot;) to the Company. All operating rules that govern the Services and the Contractor&#x27;s compensation, including attribution, lead protection, payouts and disputes, are set out in this Agreement and Schedule 1. No separate program guide or policy document is incorporated into this Agreement.</p>
 <h3>1. Services</h3>
-<p>The Contractor will perform the Services described in Schedule 1 attached to this Agreement, in the role the Company designates internally as &quot;AI Scout&quot; and under the external title &quot;Practice Growth Partner.&quot;</p>
+<p>The Contractor will perform the Services described in Schedule 1 attached to this Agreement, in the role of &quot;<span data-term="title">Practice Growth Partner</span>.&quot;</p>
 <p>Unless otherwise specified, the Contractor will provide all necessary materials and equipment at their own expense, except for the sales materials the Company furnishes under Schedule 1 (scored prospect reports, free AI audits, vertical playbooks, proposal templates, pricing page, methodology white paper, earnings calculator, Company-approved social media language, and the Lead Tracker described in Schedule 1).</p>
 <p>The Contractor must adhere to the Company&#x27;s written rules on safety, security, confidentiality, and marketing conduct, as applicable, including the Editorial and Claims Standard in Section 12.</p>
 <h3>2. Term</h3>
@@ -1011,7 +1025,12 @@ body.ob-in .mypay[hidden]{display:none!important}
 <p><b>Post-Termination Obligations:</b> Upon termination, the Contractor must return all Company property, deliverables, Company prospect and client data (excluding information about Contractor Relationships), and confidential or proprietary information, cease all use of the Company&#x27;s name and materials, and certify compliance with this Section 10 in writing.</p>
 <h3>11. Conflict of Interest</h3>
 <p>The Contractor must avoid conflicts of interest and disclose any potential conflicts to the Company, including selling competing AI-visibility, local-listings, or reputation-management subscription services to the same prospects. Material conflicts may result in termination of this Agreement.</p>
-<p><b>Disclosed Business:</b> <span class="fillin">[If applicable: The Contractor has disclosed that the Contractor owns [Business Name], which [description of services]. The Company agrees that these services, as described, are not a conflict of interest under this Section 11. The Contractor will notify the Company in writing before [Business Name], or any other business of the Contractor, offers AI-visibility, local-listings, or reputation-management services.]</span></p>
+<div class="disc" id="disc">
+<div class="discq" data-noprint><b>Do you own or run another business?</b><span>Answer before you sign. It protects your existing clients.</span>
+<div class="discseg" role="radiogroup" aria-label="Do you own or run another business?"><button type="button" role="radio" aria-checked="false" data-disc="no">No</button><button type="button" role="radio" aria-checked="false" data-disc="yes">Yes, I do</button></div>
+<div class="discf" id="discf" hidden><label>Business name<input id="discname" maxlength="120" autocomplete="organization" placeholder="Example: Bright Path Marketing"></label><label>What it does<input id="discwhat" maxlength="200" placeholder="Example: social media for restaurants"></label></div></div>
+<p><b>Disclosed Business:</b> <span class="fillin" id="disctext">[Choose No or Yes above]</span></p>
+</div>
 <h3>12. Editorial and Claims Standard</h3>
 <p>The Contractor agrees to the Company&#x27;s editorial standard: no fake urgency, no inflated claims, no pressure tactics. Every claim made to a prospect must be verifiable from the Company&#x27;s published materials or omitted. Specifically, the Contractor will not: (a) make income claims, earnings projections, or lifestyle claims to prospects or other third parties beyond the arithmetic examples in the Company&#x27;s published materials, and only with the accompanying assumptions and disclaimers intact; (b) state or imply that any compensation is earned from recruiting rather than from client sales; (c) modify the Company&#x27;s pricing, reports, or published methodology; or (d) guarantee any client outcome outside of the Company&#x27;s published materials. Violation of this Section is a material breach permitting immediate termination for cause.</p>
 <h3>13. Assignment</h3>
@@ -1048,7 +1067,7 @@ body.ob-in .mypay[hidden]{display:none!important}
       </div>
       <h2 class="agt" style="margin-top:44px">Schedule 1</h2>
 <h3>1. Role and Services</h3>
-<p><b>Role:</b> Internally designated &quot;AI Scout.&quot; External title: &quot;<span data-term="title">Practice Growth Partner</span>.&quot; Reports to <span data-term="reports_to">Aneesh Patel, Co-founder and Chief Executive Officer, Lumis Cognition</span>.</p>
+<p><b>Role:</b> &quot;<span data-term="title">Practice Growth Partner</span>.&quot; Reports to <span data-term="reports_to">Aneesh Patel, Co-founder and Chief Executive Officer, Lumis Cognition</span>.</p>
 <p>The Contractor will source and close new clients for the Company. Specifically, the Contractor will:</p>
 <ul><li>Identify and qualify prospective local-business clients that fit the Company&#x27;s target verticals.</li><li>Introduce prospects using Company-furnished materials, including free AI audits and scored readiness reports, and record each prospect in the Lead Tracker.</li><li>Lead discovery conversations and demonstrations, and present Company-approved proposals and pricing.</li><li>Close: obtain the client&#x27;s signature on the Company&#x27;s standard terms and payment through Company-issued payment links. Only the Company may accept, approve, and countersign client subscriptions.</li><li>Coordinate each new client&#x27;s handoff to the Company for onboarding, and maintain the client relationship.</li></ul>
 <p>The Contractor has no fulfillment, service-ticket, or deliverable responsibilities. The Contractor will not offer pricing, discounts, promotions, or terms other than those the Company has published or approved in writing.</p>

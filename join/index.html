@@ -935,6 +935,20 @@ body.ob-in .mypay[hidden]{display:none!important}
 .perks{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0;margin:18px 0 0}
 .perks li{background:#EEF3FB;color:#1F4FE0;border-radius:999px;padding:7px 14px 7px 30px;font:600 14px 'Hanken Grotesk',sans-serif;position:relative;white-space:nowrap}
 .perks li:before{content:'';position:absolute;left:11px;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:#1F4FE0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.2 2.2 4.8-4.9' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/9px no-repeat}
+/* Section 11: other business question */
+.disc{margin:8px 0 14px}
+.discq{background:#EEF3FF;border:1px solid #C9D7FB;border-radius:14px;padding:16px 18px;margin:6px 0 12px;font-family:var(--text)}
+.discq>b{display:block;font-size:16px;color:var(--ink)}
+.discq>span{display:block;font-size:14px;color:var(--mute);margin:2px 0 12px}
+.discseg{display:flex;gap:8px;flex-wrap:wrap}
+.discseg button{flex:1 1 140px;height:46px;border-radius:999px;border:1.5px solid #C9D7FB;background:#fff;font:600 15px/1 var(--text);color:var(--ink);cursor:pointer}
+.discseg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.discf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.discf label{display:flex;flex-direction:column;gap:5px;font:600 13px/1.2 var(--text);color:var(--ink)}
+.discf input{height:44px;border:1px solid #D5D9DF;border-radius:10px;padding:0 12px;font:400 15px/1 var(--text);background:#fff}
+@media (max-width:640px){.discf{grid-template-columns:1fr}}
+@media print{.discq{display:none}}
+#disctext.filled{font-weight:inherit}
 </style>
 </head>
 <body>
@@ -993,7 +1007,7 @@ body.ob-in .mypay[hidden]{display:none!important}
       <h2 class="hgh"><span class="hn">03</span>Compensation</h2>
       <div class="hcs">
         <a class="hc" href="compensation/" data-ob-key="compensation" data-ob-count><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none" stroke="#1F4FE0" stroke-width="2.2"/><path d="M24 14v20M29 18.5c-1-1.6-3-2.5-5-2.5-3 0-5 1.6-5 3.8 0 5.4 10 2.6 10 8 0 2.3-2.2 4-5 4-2.3 0-4.4-1-5.3-2.8" fill="none" stroke="#FF5A3C" stroke-width="2.2" stroke-linecap="round"/></svg><span><b>The Upside Salary: ethos and how it&nbsp;works</b><em>Why we pay a share of revenue instead of equity, the rates, and what it can add up&nbsp;to.</em></span><i>&#8594;</i></a>
-        <a class="hc" href="agreement/" data-ob-key="agreement" data-ob-count><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h18l8 8v28H12z" fill="none" stroke="#1F4FE0" stroke-width="2.2" stroke-linejoin="round"/><path d="M30 6v8h8M18 22h14M18 28h14" fill="none" stroke="#1F4FE0" stroke-width="2.2"/><path d="M18 35c3-4 5 2 8-2s4 1 6 0" fill="none" stroke="#FF5A3C" stroke-width="2" stroke-linecap="round"/></svg><span><b>Your agreement</b><em>The AI Scout agreement template, so you know exactly what you're&nbsp;signing.</em></span><i>&#8594;</i></a>
+        <a class="hc" href="agreement/" data-ob-key="agreement" data-ob-count><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h18l8 8v28H12z" fill="none" stroke="#1F4FE0" stroke-width="2.2" stroke-linejoin="round"/><path d="M30 6v8h8M18 22h14M18 28h14" fill="none" stroke="#1F4FE0" stroke-width="2.2"/><path d="M18 35c3-4 5 2 8-2s4 1 6 0" fill="none" stroke="#FF5A3C" stroke-width="2" stroke-linecap="round"/></svg><span><b>Your agreement</b><em>Your agreement with your pay filled in. Read it and sign&nbsp;online.</em></span><i>&#8594;</i></a>
       </div>
     </div>
     <div class="hg rv">
