@@ -1592,6 +1592,18 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 .pinst.at-right .parrow{left:auto;right:10px;margin-left:0}
 .pinst.noarrow .parrow{display:none}
 .adhs-number-container{flex:none!important;min-width:32px!important}
+.pshow{justify-content:flex-start;padding-top:calc(56px + env(safe-area-inset-top))}
+.pshx{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.pscroll{flex:1;overflow:auto;width:100%;display:flex;justify-content:center}
+.pshow .pscroll img{max-height:none;width:100%;max-width:520px;height:auto;align-self:flex-start}
+.psb{display:flex;gap:10px;width:100%;max-width:520px}.psb button{flex:1}
+.psb .dsave{background:#fff;color:var(--ink)}
+.nfine{font-size:13px;color:var(--soft);margin:8px 0 0}
+.psb button{margin:0!important;min-height:52px;padding:0 12px!important;font-size:16px!important;border-radius:999px}.psb{padding-bottom:4px}
+.dash .nbtns{display:flex;flex-wrap:wrap;gap:8px}
+.dash .nbtns>*{flex:1 1 auto;white-space:nowrap;text-align:center;justify-content:center}
+@media (max-width:560px){.dash .nbtns>*{flex:1 1 100%}}
+.psb button{text-align:center;justify-content:center;display:flex;align-items:center}
 </style>
 </head>
 <body>
@@ -1714,7 +1726,7 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
       <h2 class="dh2">Calls booked from your link</h2>
       <div id="bookings" class="blist"></div>
       <h2 class="dh2">Copy and paste</h2>
-      <p class="dsub">Your link is already in each one. Change anything you like. Best order: check Near me, call ahead, then walk in with the printout.</p>
+      <p class="dsub">Your link is already in each one. Change anything you like. Best order: check Near me, call ahead, then walk in and show the proof.</p>
       <div id="scripts" class="scripts"></div>
     </div>
 
@@ -1848,16 +1860,16 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll('.rv,.an').forEach(function(el){io.observe(el)})})();
 </script>
 <script src="terms.js?v=f5789a3b"></script>
-<script src="ob.js?v=28367ee5"></script>
+<script src="ob.js?v=a76165c7"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script src="icons.js?v=a94404f2" defer></script>
 <script src="kit.js?v=319601ee" defer></script>
 <script src="social.js?v=b194b480" defer></script>
 <script src="pay.js?v=35732760" defer></script>
-<script src="training.js?v=f3a6d8dd" defer></script>
+<script src="training.js?v=b61ca6ad" defer></script>
 <link rel="stylesheet" href="a2h/add-to-homescreen.min.css">
 <script src="a2h/add-to-homescreen_en.min.js" defer></script>
-<script src="rep.js?v=ae5565a6" defer></script>
+<script src="rep.js?v=285e0fbb" defer></script>
 <script>/* LAIR open tracking */(function(){var team=false;try{if(/[?&]team=1/.test(location.search))localStorage.setItem('lair_team','1');team=localStorage.getItem('lair_team')==='1';}catch(e){}if(team||location.hostname.indexOf('localairegistry.com')<0)return;var s='salesops-join';try{(new Image()).src='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec?p='+encodeURIComponent(s)+'&e=open&t='+(+new Date());}catch(e){}})();</script>
 </body>
 </html>
