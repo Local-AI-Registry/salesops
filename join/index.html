@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Team Hub | Lumis Cognition and Local AI Registry</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LAIR Hub">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
 <meta name="description" content="Start here: the company, the culture book, brand guidelines, compensation and sales training for Lumis Cognition and Local AI Registry.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1412,6 +1419,148 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 .dash .sghead>b,.dash .sghead>p{display:none}
 .dash .sghead{grid-template-columns:1fr auto;padding:14px 20px}.dash .sghead::before{content:"Your progress";font:600 15px/1 var(--text);color:var(--ink)}
 .dash .sgprog{grid-row:2}.dash .sgcount{grid-row:1;grid-column:2}
+
+/* ===== v5: nav with Near me as the main action, More sheet, leads, training academy, install ===== */
+.dtabs .dmore{display:none}
+.dtabs a.dmain{color:var(--blue)}
+.dtabs a.dmain.on{background:var(--blue);color:#fff}
+.dsheet{position:fixed;inset:0;z-index:90;background:rgba(11,26,46,.4);display:flex;align-items:flex-end;justify-content:center}
+.dsheet[hidden]{display:none}
+.dsh{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px}
+.dsh b{font:700 13px/1 var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);padding:6px 6px 10px}
+.dsh a{display:block;padding:15px 12px;border-radius:12px;text-decoration:none;color:var(--ink);font:600 17px/1.2 var(--text)}
+.dsh a:active,.dsh a:hover{background:#F1F3F6}
+.dsh .dsave{margin-top:8px}
+@media (max-width:760px){
+  .dtabs a.dx{display:none}
+  .dtabs .dmore{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;background:none;border:0;padding:6px 4px;color:var(--mute);font:600 10.5px/1 var(--text);cursor:pointer}
+  .dtabs .dmore svg{width:22px;height:22px;fill:currentColor;stroke:none}
+  .dtabs .dmore.on{color:var(--blue)}
+  .dtabs a.dmain{position:relative;color:#fff}
+  .dtabs a.dmain svg{box-sizing:content-box;width:24px;height:24px;padding:12px;margin-top:-26px;border-radius:50%;background:var(--blue);box-shadow:0 6px 18px rgba(31,79,224,.35);border:4px solid #fff;color:#fff}
+  .dtabs a.dmain span{color:var(--blue)}
+  .dtabs a.dmain.on{background:none}
+  .lqr{flex-direction:column;align-items:center;text-align:center}
+}
+.lqr #qr img,.lqr #qr canvas{width:132px!important;height:132px!important}
+.lqr span{max-width:200px}
+
+/* leads */
+.lfun{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}
+.lfun div{background:var(--paper);border-radius:14px;padding:14px 10px;text-align:center}
+.lfun b{display:block;font:800 30px/1 var(--label);color:var(--ink)}
+.lfun span{display:block;margin-top:6px;font-size:12.5px;color:var(--mute);line-height:1.25}
+.ladd{margin:0 0 18px;max-width:none!important}
+.ladd summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.ladd summary::-webkit-details-marker{display:none}
+.ladd summary em{font-style:normal;font-size:14px;color:var(--mute)}
+.lform{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.lform label{display:flex;flex-direction:column;gap:6px;font:600 13px/1.2 var(--text);color:var(--ink)}
+.lform input,.lform select,.lform textarea{font:400 16px/1.3 var(--text);padding:12px;border:1px solid #D5DCEA;border-radius:12px;background:#fff;color:var(--ink);width:100%}
+.lform .lwide{grid-column:1/-1}
+.lform .cta{justify-self:start}
+.lerr{color:#B42318;font-size:14px;align-self:center}
+.lok{color:var(--green,#2F9E6E);font-weight:600;margin:0 0 12px}
+.llist{display:flex;flex-direction:column;gap:12px;margin-bottom:26px}
+.lcard{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff;border-left:5px solid #D5DCEA}
+.lcard.s-intro{border-left-color:#7C6BF0}.lcard.s-booked{border-left-color:var(--blue)}.lcard.s-signed{border-left-color:#2F9E6E}.lcard.s-lost{opacity:.6}
+.lct b{display:block;color:var(--ink);font-size:17px}
+.lct span{display:block;font-size:14px;color:var(--mute);margin-top:3px}
+.lct em{display:block;font-style:normal;font-size:14px;color:var(--body);margin-top:8px;background:var(--paper);border-radius:10px;padding:8px 10px}
+.lstg{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.lstg button{border:1px solid #D5DCEA;background:#fff;border-radius:999px;padding:8px 12px;font:600 13px/1 var(--text);color:var(--mute);cursor:pointer;min-height:36px}
+.lstg button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.lact{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:560px){.lform{grid-template-columns:1fr}.lfun{grid-template-columns:repeat(2,1fr)}}
+
+/* proof on the phone, install */
+.pshow{position:fixed;inset:0;z-index:120;background:#0B1A2E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+.pshow img{max-width:100%;max-height:calc(100vh - 110px);border-radius:10px;background:#fff}
+.pinst{position:fixed;inset:0;z-index:120;background:rgba(11,26,46,.45);display:flex;align-items:center;justify-content:center;padding:18px}
+.pib{background:#fff;border-radius:22px;padding:24px;max-width:420px;width:100%}
+.pib b{display:block;font:600 21px/1.25 var(--text);color:var(--ink)}
+.pib p{margin:8px 0 12px;font-size:15px}
+.pib ol{margin:0 0 18px;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--ink);font-size:15.5px}
+.pcard{display:flex;align-items:center;gap:12px;background:var(--blueT);border-radius:18px;padding:14px 16px;margin:0 0 18px;position:relative}
+.pcard .pci{flex:none;width:42px;height:42px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--blue)}
+.pcard .pci svg{width:22px;height:22px}
+.pcard>span:nth-child(2){flex:1}
+.pcard b{display:block;color:var(--ink);font-size:15.5px}
+.pcard em{display:block;font-style:normal;font-size:13.5px;color:var(--mute)}
+.pcard .cta{flex:none;padding:10px 16px}
+.pcx{position:absolute;top:4px;right:8px;border:0;background:none;font-size:20px;color:var(--soft);cursor:pointer}
+@media (max-width:480px){.pcard{flex-wrap:wrap}.pcard .cta{width:100%}}
+
+/* training academy */
+.trank{background:var(--ink);color:#fff;border-radius:22px;padding:22px;margin:0 0 22px}
+.trank .eye{color:#9FB4F5}
+.trk1 b{display:block;font:500 clamp(28px,4.4vw,40px)/1.1 'Cormorant',Georgia,serif;margin:6px 0 4px}
+.trk1 em{font-style:normal;color:#C9D2E0;font-size:14.5px}
+.tbar{height:8px;background:rgba(255,255,255,.15);border-radius:99px;margin:14px 0 18px;overflow:hidden}.tbar i{display:block;height:100%;background:linear-gradient(90deg,#1F4FE0,#7C9BFF);border-radius:99px}
+.trk2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px}
+.tlv{display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px 10px 44px;position:relative;font-weight:600;font-size:14px;color:#fff}
+.tlv i{position:absolute;left:10px;top:10px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--label);font-style:normal;background:rgba(255,255,255,.12);color:#C9D2E0}
+.tlv.on i{background:#2F9E6E;color:#fff}
+.tlv em{font-style:normal;font-weight:400;font-size:12.5px;color:#9AA6BA}
+.trank .cta{background:#fff;color:var(--ink)}
+.tnote{font-size:14px;color:#C9D2E0}
+.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tcard{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:#fff;border-radius:18px;padding:0;overflow:hidden;cursor:pointer;font:inherit;color:inherit}
+.tcard:hover{border-color:#B9C3D6;box-shadow:0 8px 24px rgba(11,26,46,.06)}
+.tart{display:block;background:var(--paper);padding:10px 10px 4px}
+.tart .tsv{display:block;width:100%;height:auto}
+.tmeta{display:flex;flex-direction:column;gap:5px;padding:14px 16px 16px}
+.tmeta em{font:700 11.5px/1 var(--label);letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--blue)}
+.tmeta b{font-size:17.5px;color:var(--ink);line-height:1.25}
+.tmeta>span{font-size:14px;color:var(--mute);line-height:1.4}
+.tst{align-self:flex-start;margin-top:6px;font:600 12.5px/1 var(--text);padding:6px 10px;border-radius:99px;background:#F1F3F6;color:var(--mute)}
+.tst.ok{background:#E8F5EE;color:#1E7A52}.tst.try{background:var(--coralT);color:#B42318}
+.tfinal{display:flex;flex-direction:column;gap:4px;width:100%;margin:16px 0 10px;text-align:left;border:0;border-radius:18px;padding:20px;background:linear-gradient(135deg,#1F4FE0,#163BAF);color:#fff;cursor:pointer;font:inherit}
+.tfinal b{font-size:19px}.tfinal span{font-size:14.5px;color:#DCE5FF}.tfinal em{font-style:normal;font-size:13px;color:#fff;font-weight:700}
+.tfinal.lock{background:#F1F3F6;color:var(--mute);cursor:default}.tfinal.lock span{color:var(--soft)}
+.tpts{font-size:13.5px;color:var(--soft)}
+@media (max-width:640px){.tgrid,.trk2{grid-template-columns:1fr}}
+.tsv .dw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s ease}
+.tsv.in .dw{stroke-dashoffset:0}
+.tsv text{opacity:0;transition:opacity .6s .5s}.tsv.in text{opacity:1}
+@media (prefers-reduced-motion:reduce){.tsv .dw{stroke-dashoffset:0;transition:none}.tsv text{opacity:1}}
+.tmod{position:fixed;inset:0;z-index:110;background:rgba(11,26,46,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+.tbox{background:#fff;border-radius:22px;width:100%;max-width:680px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden}
+.thd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px 10px}
+.thd em{display:block;font:700 11.5px/1 var(--label);letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--blue);margin-bottom:5px}
+.thd b{font-size:17px;color:var(--ink)}
+.tx{border:0;background:#F1F3F6;width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;color:var(--ink);cursor:pointer;flex:none}
+.tprog{height:4px;background:#EEF1F6}.tprog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.tbody{padding:18px 20px;overflow:auto;flex:1}
+.tbody h3{font:500 clamp(24px,4vw,30px)/1.2 var(--text);color:var(--ink);margin:6px 0 12px;letter-spacing:-.01em}
+.tbody p{margin:0 0 12px;font-size:16.5px;color:var(--body)}
+.tillo{background:var(--paper);border-radius:16px;padding:10px;margin:0 0 16px}.tillo .tsv{display:block;width:100%;height:auto}
+.tstat{display:flex;gap:16px;align-items:center;background:var(--blueT);border-radius:16px;padding:16px;margin:6px 0 12px}
+.tstat b{font:800 clamp(30px,6vw,40px)/1 var(--label);color:var(--blue);flex:none}
+.tstat span{font-size:15px;color:var(--ink);line-height:1.4}.tstat em{display:block;font-style:normal;font-size:12.5px;color:var(--mute);margin-top:4px}
+.tsay{border-left:3px solid var(--coral);padding:4px 0 4px 14px;margin:8px 0 4px;font:500 20px/1.35 'Cormorant',Georgia,serif;color:var(--ink)}
+.tsay span{display:block;font:700 11.5px/1 var(--label);letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin-bottom:6px}
+.tflips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:4px 0 14px}
+.tflip{position:relative;min-height:150px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.tflip .tf1{display:flex;flex-direction:column;justify-content:center;height:100%;gap:8px}
+.tflip .tf1 b{font:800 34px/1 var(--label);color:var(--blue)}.tflip .tf1 em{font-style:normal;font-size:12.5px;color:var(--soft)}
+.tflip .tf2{display:none;font-size:14px;line-height:1.4}.tflip .tf2 b{display:block;font:800 20px/1 var(--label);color:var(--blue);margin-bottom:6px}.tflip .tf2 em{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:6px}
+.tflip.on{background:var(--blueT);border-color:var(--blueT)}.tflip.on .tf1{display:none}.tflip.on .tf2{display:block}
+.thint{font-size:14px!important;color:var(--soft)!important}
+.tans,.tord{display:flex;flex-direction:column;gap:10px}
+.topt{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid #D5DCEA;background:#fff;border-radius:14px;padding:14px 16px;font:500 16px/1.35 var(--text);color:var(--ink);cursor:pointer;min-height:52px}
+.topt:hover:not(:disabled){border-color:var(--blue)}
+.topt i{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #D5DCEA;display:grid;place-items:center;font:700 13px/1 var(--label);font-style:normal;color:var(--blue)}
+.topt.picked i{background:var(--blue);border-color:var(--blue);color:#fff}
+.topt.right{border-color:#2F9E6E;background:#E8F5EE}.topt.wrong{border-color:var(--coral);background:var(--coralT)}
+.topt:disabled{cursor:default}
+.tfb{margin-top:14px;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.45}.tfb.ok{background:#E8F5EE;color:#155E3F}.tfb.no{background:var(--coralT);color:#8A1C12}
+.tft{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.tft .cta:disabled{opacity:.4}
+.tscore{font-size:14px;color:var(--mute)}
+.tres{text-align:center;padding:20px 0}.tpct{display:block;font:800 72px/1 var(--label);color:var(--coral);margin:10px 0}.tres.ok .tpct{color:#2F9E6E}
+.tup{margin:18px auto 0;max-width:380px;background:var(--ink);color:#fff;border-radius:18px;padding:18px}.tup span{display:block;font:700 11.5px/1 var(--label);letter-spacing:.06em;text-transform:uppercase;color:#9FB4F5}.tup b{display:block;font:500 26px/1.2 'Cormorant',Georgia,serif;margin:8px 0 12px}
+@media (max-width:640px){.tmod{padding:0}.tbox{max-height:100vh;height:100%;border-radius:0}.tflips{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -1433,12 +1582,14 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
   <nav class="dtabs" id="dtabs" aria-label="Dashboard">
     <a href="#home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
     <a href="#training" data-tab="training"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span>Training</span></a>
-    <a href="#pay" data-tab="pay"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.1 0 2.9 6 1.4 6 4.2 0 1.2-1.3 2.2-3 2.2-1.5 0-2.7-.6-3.1-1.6M12 6.5v11"/></svg><span>Pay</span></a>
-    <a href="#links" data-tab="links"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><span>My link</span></a>
-    <a href="#kit" data-tab="kit"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 15l5-5 4 4 3-3 4 4"/></svg><span>Marketing</span></a>
-    <a href="#near" data-tab="near"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Near me</span></a>
-    <a href="#account" data-tab="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><span>Account</span></a>
+    <a href="#near" data-tab="near" class="dmain"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Near me</span></a>
+    <a href="#links" data-tab="links"><svg viewBox="0 0 24 24"><path d="M4 5h16v4H4zM4 11h16v4H4zM4 17h10v2H4z"/></svg><span>Leads</span></a>
+    <a href="#pay" data-tab="pay" class="dx"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.1 0 2.9 6 1.4 6 4.2 0 1.2-1.3 2.2-3 2.2-1.5 0-2.7-.6-3.1-1.6M12 6.5v11"/></svg><span>Pay</span></a>
+    <a href="#kit" data-tab="kit" class="dx"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 15l5-5 4 4 3-3 4 4"/></svg><span>Marketing</span></a>
+    <a href="#account" data-tab="account" class="dx"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><span>Account</span></a>
+    <button type="button" class="dmore" id="dmore" aria-label="More"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>More</span></button>
   </nav>
+  <div class="dsheet" id="dsheet" hidden><div class="dsh"><b>More</b><a href="#pay" data-tab="pay">Pay and calculators</a><a href="#kit" data-tab="kit">Marketing kit</a><a href="#account" data-tab="account">Account</a><a href="#" id="dinstall">Add to your home screen</a><button type="button" class="dsave" id="dshx">Close</button></div></div>
   <div class="wrap">
 
     <!-- HOME -->
@@ -1491,7 +1642,9 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 
     <!-- TRAINING -->
     <div class="dpane" data-pane="training" hidden>
-      <div class="dhead"><span class="eye">Training</span><h2><span class="g">Learn it in</span> one&nbsp;sitting.</h2><p>Sales Training 101 is everything you need for your first intro. About 20 minutes. Read it once, then keep it handy.</p></div>
+      <div class="dhead"><span class="eye">Training</span><h2><span class="g">Train, test,</span> get&nbsp;certified.</h2><p>Eight short courses with quizzes. Pass them for points, titles and a certificate signed by Steve and&nbsp;Aneesh.</p></div>
+      <div id="academy"></div>
+      <h2 class="dh2">The handbook</h2>
       <a class="dstart" href="playbook/"><span class="dkick">Start here</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18l18-9 18 9-18 9z" fill="none" stroke="#1F4FE0" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 22v9c0 3 4.5 6 10 6s10-3 10-6v-9M42 18v10" fill="none" stroke="#1F4FE0" stroke-width="2.2" stroke-linecap="round"/><circle cx="42" cy="31" r="2.2" fill="#FF5A3C"/></svg><b>Sales Training&nbsp;101</b><span>How it all works in plain English, what to say, and how to make your first&nbsp;intro.</span><em>Open training &#8594;</em></a>
       <ol class="mods">
         <li><a href="playbook/#why"><i>1</i><span><b>People stopped Googling</b><em>Why AI answers are the new front door</em></span></a></li>
@@ -1515,7 +1668,9 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 
     <!-- MY LINK -->
     <div class="dpane" data-pane="links" hidden>
-      <div class="dhead"><span class="eye">My link</span><h2><span class="g">Your link.</span> Your&nbsp;credit.</h2><p>Send this to anyone who should talk to us. It books a call with Aneesh and Steve, and every booking from it is credited to&nbsp;you.</p></div>
+      <div class="dhead"><span class="eye">Leads</span><h2><span class="g">Log every lead.</span> Keep the&nbsp;credit.</h2><p>Send this to anyone who should talk to us. It books a call with Aneesh and Steve, and every booking from it is credited to&nbsp;you.</p></div>
+      <div id="leads"></div>
+      <h2 class="dh2">Your booking link</h2>
       <div class="linkcard">
         <span class="dkick">Your personal booking link</span>
         <div class="lrow"><code id="replink">Loading...</code></div>
@@ -1663,10 +1818,11 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 <script src="ob.js?v=28367ee5"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script src="icons.js?v=a94404f2" defer></script>
-<script src="kit.js?v=ea050a9e" defer></script>
+<script src="kit.js?v=319601ee" defer></script>
 <script src="social.js?v=b194b480" defer></script>
-<script src="pay.js?v=d44e8715" defer></script>
-<script src="rep.js?v=648fbd4d" defer></script>
+<script src="pay.js?v=35732760" defer></script>
+<script src="training.js?v=19909881" defer></script>
+<script src="rep.js?v=6fbea62f" defer></script>
 <script>/* LAIR open tracking */(function(){var team=false;try{if(/[?&]team=1/.test(location.search))localStorage.setItem('lair_team','1');team=localStorage.getItem('lair_team')==='1';}catch(e){}if(team||location.hostname.indexOf('localairegistry.com')<0)return;var s='salesops-join';try{(new Image()).src='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec?p='+encodeURIComponent(s)+'&e=open&t='+(+new Date());}catch(e){}})();</script>
 </body>
 </html>
