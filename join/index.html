@@ -7,7 +7,7 @@
 <meta name="description" content="Start here: the company, the culture book, brand guidelines, compensation and sales training for Lumis Cognition and Local AI Registry.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Cormorant:ital,wght@1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Cormorant:ital,wght@0,400;0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2214 10 76 76%22%3E%3Cpath d=%22M14 86 L14 10 L39.3 35.3 L38 62 L64.7 60.7 L90 86 Z%22 fill=%22%231F4FE0%22/%3E%3Cpath d=%22M14 86 L14 66 L34 86 Z%22 fill=%22%23FF5A3C%22/%3E%3C/svg%3E">
 <style>
 /* VOICE: Steve talking to someone he wants on the team. Direct, a little fed up with the old deal, generous with the new one.
@@ -1301,6 +1301,117 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 .sgsteps>li>details{width:100%;box-sizing:border-box}
 .dpane details.scr2,.dpane .sgsteps details,.dpane details.khow,.dpane details.nplan,.dpane details.kcapd,.dpane details.nskip{max-width:none!important;margin-left:0!important;margin-right:0!important}
 .dpane .sgsteps details,.dpane details.scr2{margin-top:0!important;margin-bottom:0!important}
+/* ===================== Dashboard design system (v4) =====================
+   One button family taken from localairegistry.com, line icons, paper panels, consistent rhythm. */
+.dash .oi{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dash button{font-family:var(--text)}
+.dash .cta,.dash button.cta,.dash a.cta{border:0!important;outline:0;box-shadow:0 1px 2px rgba(31,79,224,.18)!important;height:46px!important;min-height:0!important;padding:0 22px!important;margin:0!important;border-radius:999px!important;background:var(--blue)!important;color:#fff!important;font:600 15px/1 var(--text)!important;display:inline-flex!important;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none;transition:background .15s,transform .15s;white-space:nowrap}
+.dash .cta:hover{background:var(--blue2)!important}.dash .cta:active{transform:scale(.98)}
+.dash .cta .oi{width:17px;height:17px}
+.dash .dsave,.dash a.dsave,.dash button.dsave{height:46px!important;padding:0 20px!important;margin:0!important;border-radius:999px!important;border:1px solid rgba(11,26,46,.14)!important;background:#fff!important;color:var(--ink)!important;font:600 15px/1 var(--text)!important;display:inline-flex!important;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none;box-shadow:none!important;white-space:nowrap}
+.dash .dsave:hover{background:#F6F7F9!important}
+.dash .cpy,.dash a.cpy,.dash button.cpy{height:38px!important;padding:0 14px!important;margin:0!important;border-radius:999px!important;border:1px solid rgba(11,26,46,.14)!important;background:#fff!important;color:var(--ink)!important;font:600 14px/1 var(--text)!important;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-decoration:none;box-shadow:none!important}
+.dash .cpy:hover{background:#F6F7F9!important}.dash .cpy.ok{border-color:var(--green)!important;color:var(--green)!important}
+.dash .klink,.dash .ckdone{border:0;background:none;padding:0;color:var(--blue);font:600 14px/1.2 var(--text);cursor:pointer;text-decoration:none}
+.dash .klink:hover{text-decoration:underline}
+/* icon tiles */
+.dash .checks li>i,.dash .sgi,.dash .scr2 summary i,.dash .npl li>i,.dash .fdk i,.dash .sgrules i,.dash .preal i,.dash .pgoals i,.dash .sgweek i,.dash .prates i{width:40px!important;height:40px!important;border-radius:12px!important;background:var(--blueT)!important;color:var(--blue)!important;display:grid!important;place-items:center;flex:none;font-size:0!important;font-style:normal}
+.dash .checks li>i .oi,.dash .sgi .oi,.dash .scr2 summary i .oi,.dash .npl li>i .oi,.dash .fdk i .oi,.dash .sgrules i .oi,.dash .preal i .oi,.dash .pgoals i .oi,.dash .sgweek i .oi,.dash .prates i .oi{width:20px;height:20px}
+.dash .checks li.on>i{background:var(--green)!important;color:#fff!important;font:700 15px/1 var(--text)!important}
+.dash .sgweek i,.dash .prates i{margin-bottom:6px}
+/* section heads like the proposals */
+.dsec{text-align:center;max-width:620px;margin:clamp(48px,7vw,80px) auto 22px;scroll-margin-top:90px}
+.dsec .eye{display:inline-flex;justify-content:center;margin-bottom:10px}
+.dsec h2{font:400 clamp(28px,4vw,40px)/1.1 var(--text);letter-spacing:-.02em;color:var(--ink);margin:0}
+.dsec h2 .g{color:var(--soft,#8C94A3)}
+.dsec p{color:var(--mute);font-size:16px;line-height:1.55;margin:10px auto 0;max-width:34em}
+/* step nav */
+.dash .ksteps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 0}
+.dash .ksteps a{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;transition:border-color .15s}
+.dash .ksteps a:hover{border-color:rgba(31,79,224,.4)}
+.dash .ksteps i{font:700 14px/1 var(--head);font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--blueT);color:var(--blue);display:grid;place-items:center;flex:none}
+.dash .ksteps span{display:flex;flex-direction:column;gap:3px}.dash .ksteps b{font:600 15px/1.2 var(--text);color:var(--ink)}.dash .ksteps em{font-style:normal;font-size:13px;color:var(--mute)}
+/* featured Wrapped */
+.kfeat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(22px,4vw,48px);align-items:center;background:var(--paper);border-radius:28px;padding:clamp(22px,4vw,44px)}
+.kfeat:empty{display:none}
+.kfphone{justify-self:center;width:min(270px,100%);aspect-ratio:9/16;border-radius:30px;background:#0B1A2E;padding:8px;box-shadow:0 24px 50px rgba(11,26,46,.22)}
+.kfphone video{width:100%;height:100%;object-fit:cover;border-radius:23px;background:#0B1A2E;display:block}
+.kftext .eye{margin-bottom:12px}
+.kftext h3{font:400 clamp(30px,4vw,44px)/1.05 var(--text);letter-spacing:-.02em;color:var(--ink);margin:0}.kftext h3 .g{color:var(--soft,#8C94A3)}
+.kfsub{font-size:16px;line-height:1.55;color:var(--body);margin:14px 0 18px;max-width:30em}
+.kfsteps{list-style:none;counter-reset:k;margin:0 0 22px;padding:0;display:flex;flex-direction:column;gap:12px}
+.kfsteps li{counter-increment:k;display:flex;gap:12px;font-size:15px;line-height:1.45;color:var(--body)}
+.kfsteps li::before{content:counter(k);flex:none;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--blue);font:700 13px/26px var(--head);text-align:center}
+.kfsteps b{color:var(--ink);font-weight:600}
+.kfbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.kfbtns .klink{margin-left:6px}
+/* how-to strip */
+.kmini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kmini>div{display:flex;gap:12px;background:var(--paper);border-radius:16px;padding:16px}
+.kmini i{font:700 14px/1 var(--head);font-style:normal;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;flex:none}
+.kmini span{display:flex;flex-direction:column;gap:4px}.kmini b{font:600 15px/1.2 var(--text);color:var(--ink)}.kmini em{font-style:normal;font-size:13px;line-height:1.45;color:var(--body)}
+.kpc{font-size:14px;color:var(--mute);margin:12px 0 0;text-align:center}
+.dash .kqr{display:flex;justify-content:center;margin-top:12px}.dash .kqr[hidden]{display:none}
+/* lane toggle + niche */
+.kbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:34px 0 6px}
+.kseg{display:inline-flex;background:#F1F3F6;border-radius:999px;padding:4px}
+.dash .kseg button{border:0;background:none;border-radius:999px;padding:11px 18px;font:600 14px/1 var(--text);color:var(--mute);cursor:pointer}
+.dash .kseg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(11,26,46,.12)}
+.knich{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.knich select{height:42px;border:1px solid rgba(11,26,46,.14);border-radius:999px;padding:0 36px 0 16px;font:600 14px/1 var(--text);color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230B1A2E' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;appearance:none;-webkit-appearance:none}
+.dash .klead{font-size:15px;color:var(--mute);margin:4px 0 16px}
+/* post cards */
+.dash .kgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dash .kc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:14px}
+.dash .kprev{background:#F4F5F7;border-radius:14px;padding:18px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
+.dash .kprev canvas{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:4px;box-shadow:0 6px 20px rgba(11,26,46,.12)}
+.dash .kmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 4px}
+.dash .kmeta b{font:600 16px/1.25 var(--text);color:var(--ink)}
+.dash .ksz{display:inline-flex;background:#F1F3F6;border-radius:999px;padding:3px;flex:none}
+.dash .ksz button{border:0;background:none;border-radius:999px;padding:7px 10px;font:600 12px/1 var(--text);color:var(--mute);cursor:pointer}
+.dash .ksz button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(11,26,46,.12)}
+.kszone{font-size:12px;font-weight:600;color:var(--mute)}
+.dash .kbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 4px}
+.dash .kbtns>*:only-child{grid-column:1/-1}
+.dash .kbtns .cta,.dash .kbtns .dsave{width:100%;height:44px!important;padding:0 12px!important;font-size:14px!important}
+.kfoot{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:0 4px 6px;flex-wrap:wrap}
+.dash .kcapd{margin:0}.dash .kcapd summary{list-style:none;cursor:pointer;font:600 14px/1.2 var(--text);color:var(--mute)}
+.dash .kcapd summary::-webkit-details-marker{display:none}
+.dash .kcapd[open]{flex-basis:100%;order:3}.dash .kcap{font-size:14px;line-height:1.5;color:var(--body);background:#F7F8FA;border-radius:12px;padding:12px;margin:8px 0 0}
+/* social guide: one quiet list, like the proposal checklists */
+.dash .sghead{background:var(--paper);border-radius:22px;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:center}
+.dash .sghead b{grid-column:1;font:600 17px/1.3 var(--text)}.dash .sghead p{grid-column:1;margin:0}.dash .sgbadge{display:none}
+.dash .sgprog{grid-column:1/-1;margin-top:8px;background:#fff}.dash .sgcount{grid-column:2;grid-row:1/3;margin:0;font:600 14px/1 var(--text);color:var(--blue)}
+.dash .sgsteps{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;gap:0!important;margin-top:12px}
+.dash .sgsteps>li+li{border-top:1px solid var(--line)!important}
+.dash .sgsteps details{border:0!important;border-radius:0!important;background:none!important}
+.dash .sgsteps details.on{background:#FAFCFB!important}
+.dash .sgsteps summary{padding:16px 20px}
+.dash .sgdone{width:22px;height:22px;border:1.5px solid rgba(11,26,46,.2)}
+.dash details.on .sgdone{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.2 2.2 4.8-4.9' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center no-repeat;border-color:var(--green);box-shadow:none}
+.dash .sgsteps details>*:not(summary){margin-left:76px;margin-right:22px}
+.dash .sgwhy{background:none;padding:0;color:var(--mute);font-size:14px}
+.dash .sgwhy b{color:var(--ink)}
+.dash .scbox{background:var(--paper);border:0;border-radius:14px}
+.dash .sgok{margin:4px 0 18px 76px!important}
+.dash .sgweek div,.dash .sgrules div,.dash .fdk div,.dash .preal div{border-radius:18px;padding:16px}
+.dash .sga{border-radius:18px;padding:12px}.dash .sga canvas{background:#F4F5F7}
+.dash .dh3{font:600 18px/1.3 var(--text);margin:34px 0 12px}
+/* near me + scripts */
+.dash .nbtns{justify-content:flex-start}
+.dash .ntag.good{color:var(--blue)!important}
+.dash .npq{border-left-color:var(--blue);background:var(--paper)}
+.dash .scr2>p{background:var(--paper);border-left:0}
+.dash .scr2 summary::after{color:var(--mute);font-weight:400}
+.dash .nplan summary{color:var(--blue)}
+.dash .lvl{background:var(--blue)}.dash .lvbar i{background:#fff}.dash .lvl2 b{color:#fff}
+@media (max-width:860px){.kfeat{grid-template-columns:1fr}.kfphone{width:min(240px,70%)}.dash .kgrid{grid-template-columns:1fr 1fr}.kmini{grid-template-columns:1fr}}
+@media (max-width:560px){.dash .ksteps{grid-template-columns:1fr}.dash .kgrid{grid-template-columns:1fr}.dash .kprev{aspect-ratio:auto;height:auto;max-height:520px}.dash .sgsteps details>*:not(summary){margin-left:20px;margin-right:20px}.dash .sgok{margin-left:20px!important}.kbar{justify-content:center}.dash .kfbtns .cta,.dash .kfbtns .dsave{flex:1}}
+.dash .kmeta{flex-direction:column;align-items:flex-start;gap:8px}
+.kfoot{justify-content:flex-start!important;align-items:center!important;gap:18px!important}
+.dash .kcapd[open] summary{margin-bottom:0}
+.dash .sghead>b,.dash .sghead>p{display:none}
+.dash .sghead{grid-template-columns:1fr auto;padding:14px 20px}.dash .sghead::before{content:"Your progress";font:600 15px/1 var(--text);color:var(--ink)}
+.dash .sgprog{grid-row:2}.dash .sgcount{grid-row:1;grid-column:2}
 </style>
 </head>
 <body>
@@ -1421,24 +1532,24 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 
     <!-- MARKETING KIT -->
     <div class="dpane" data-pane="kit" hidden>
-      <div class="dhead"><span class="eye">Marketing kit</span><h2><span class="g">Look the part.</span> Post with&nbsp;pride.</h2><p>Three steps. Get your profile ready once, then post a few times a week. Everything already has your name and number on&nbsp;it.</p></div>
-      <div class="ksteps"><a href="#k1"><i>1</i><span>Get your Instagram ready</span></a><a href="#k2"><i>2</i><span>Post and share</span></a><a href="#lihead"><i>3</i><span>Update your LinkedIn</span></a></div>
-      <h2 class="dh2" id="k1">Step 1 &middot; Get your Instagram&nbsp;ready</h2>
+      <div class="dhead"><span class="eye">Marketing kit</span><h2><span class="g">Look the part.</span> Post with&nbsp;pride.</h2><p>Set up your profile once. Then post a few times a week. Everything already has your name and number on&nbsp;it.</p></div>
+      <div id="kfeat"></div>
+      <nav class="ksteps" aria-label="Marketing steps"><a href="#k1"><i>1</i><span><b>Set up Instagram</b><em>10 minutes, once</em></span></a><a href="#k2"><i>2</i><span><b>Post and share</b><em>A few times a week</em></span></a><a href="#lihead"><i>3</i><span><b>Update LinkedIn</b><em>Your biggest win</em></span></a></nav>
+      <div class="dsec" id="k1"><span class="eye">Step 1</span><h2><span class="g">Set up your</span> Instagram.</h2><p>Do it once, top to bottom. Every box has a copy&nbsp;button.</p></div>
       <div id="social"></div>
-      <h2 class="dh2" id="k2">Step 2 &middot; Post and&nbsp;share</h2>
+      <div class="dsec" id="k2"><span class="eye">Step 2</span><h2><span class="g">Post and</span> share.</h2><p>Pick one, tap Share, paste the caption. That&#8217;s&nbsp;it.</p></div>
       <div id="creatives"></div>
-      <h2 class="dh2" id="lihead">Step 3 &middot; Update your LinkedIn <span class="hot">Biggest win</span></h2>
+      <div class="dsec" id="lihead"><span class="eye">Step 3 &middot; Biggest win</span><h2><span class="g">Add us to your</span> LinkedIn.</h2><p>When you add a new job, LinkedIn tells your whole network. It&#8217;s how most new reps get their first&nbsp;leads.</p></div>
       <div class="lihow">
-        <p class="sgwhy"><b>Why:</b> When you add a new job, LinkedIn tells your whole network. That one update is how most new reps get their first leads.</p>
         <ol class="sghow">
-          <li>Open LinkedIn and tap your <b>profile picture</b>, then <b>View profile</b>.</li>
-          <li>Scroll to <b>Experience</b> and tap the <b>+</b>, then <b>Add position</b>.</li>
-          <li><b>Title:</b> paste your title below. <b>Company:</b> type <b>Local AI Registry</b> and pick it from the list (it shows our logo).</li>
-          <li>Check <b>I am currently working in this role</b>. Paste the description below.</li>
-          <li>Turn on <b>Notify network</b>, then tap <b>Save</b>. That&#8217;s the switch that tells everyone.</li>
+          <li>Open LinkedIn, tap your <b>profile picture</b>, then <b>View profile</b>.</li>
+          <li>Under <b>Experience</b>, tap <b>+</b>, then <b>Add position</b>.</li>
+          <li><b>Title:</b> paste your title below. <b>Company:</b> type <b>Local AI Registry</b> and pick it from the list.</li>
+          <li>Check <b>I am currently working in this role</b>, and paste the description below.</li>
+          <li>Turn on <b>Notify network</b>, then <b>Save</b>. That&#8217;s the switch that tells everyone.</li>
           <li>Then update your <b>headline</b> and <b>About</b> with the text below, and add the LinkedIn banner from Step&nbsp;1.</li>
         </ol>
-        <button type="button" class="cta" data-mark="li_job">I added it &#10003;</button>
+        <button type="button" class="cta" data-mark="li_job">I added it</button>
       </div>
       <div id="li" class="scripts"></div>
     </div>
@@ -1551,10 +1662,11 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 <script src="terms.js?v=f5789a3b"></script>
 <script src="ob.js?v=28367ee5"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
-<script src="kit.js?v=405f23b0" defer></script>
-<script src="social.js?v=d9731e47" defer></script>
-<script src="pay.js?v=47dfb669" defer></script>
-<script src="rep.js?v=377aeada" defer></script>
+<script src="icons.js?v=a94404f2" defer></script>
+<script src="kit.js?v=f24a6c7f" defer></script>
+<script src="social.js?v=b194b480" defer></script>
+<script src="pay.js?v=d44e8715" defer></script>
+<script src="rep.js?v=648fbd4d" defer></script>
 <script>/* LAIR open tracking */(function(){var team=false;try{if(/[?&]team=1/.test(location.search))localStorage.setItem('lair_team','1');team=localStorage.getItem('lair_team')==='1';}catch(e){}if(team||location.hostname.indexOf('localairegistry.com')<0)return;var s='salesops-join';try{(new Image()).src='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec?p='+encodeURIComponent(s)+'&e=open&t='+(+new Date());}catch(e){}})();</script>
 </body>
 </html>
