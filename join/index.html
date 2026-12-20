@@ -951,6 +951,18 @@ body.ob-in .mypay[hidden]{display:none!important}
 #disctext.filled{font-weight:inherit}
 .obfinal .obstep{margin:30px 0 26px!important;color:#FFB4A3;line-height:1.5}
 .hubs .hcs + .hgh,.hubs .hcs + .ob-signed-only .hgh,.hubs .ob-signed-only + .hgh{margin-top:44px}
+/* sticky sign pill */
+.obstick{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:16px;background:var(--blue);color:#fff;text-decoration:none;border-radius:999px;padding:12px 14px 12px 24px;box-shadow:0 10px 30px rgba(31,79,224,.35),0 0 0 6px rgba(31,79,224,.15);font-family:var(--text);transition:opacity .25s,transform .25s;max-width:calc(100% - 28px);box-sizing:border-box}
+.obstick span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.obstick b{font:700 16px/1.2 var(--head);white-space:nowrap}
+.obstick em{font-style:normal;font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.obstick i{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-style:normal;font-size:18px;font-weight:700}
+.obstick.hide{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+body.ob-stick{padding-bottom:90px}
+body.ob-preview .obstick{bottom:64px}
+@media print{.obstick{display:none}}
+.hc.hcsign{background:var(--blue);border-color:var(--blue)}.hc.hcsign b,.hc.hcsign em,.hc.hcsign i{color:#fff!important}.hc.hcsign em{opacity:.85}.hc.hcsign svg *{stroke:#fff}
+.hubs .ob-1099-only>.hgh,.hubs .ob-signed-only>.hgh{margin-top:44px}
 </style>
 </head>
 <body>
@@ -1003,6 +1015,12 @@ body.ob-in .mypay[hidden]{display:none!important}
       <div class="hcs">
         <a class="hc" href="compensation/" data-ob-key="compensation" data-ob-count><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none" stroke="#1F4FE0" stroke-width="2.2"/><path d="M24 14v20M29 18.5c-1-1.6-3-2.5-5-2.5-3 0-5 1.6-5 3.8 0 5.4 10 2.6 10 8 0 2.3-2.2 4-5 4-2.3 0-4.4-1-5.3-2.8" fill="none" stroke="#FF5A3C" stroke-width="2.2" stroke-linecap="round"/></svg><span><b>The Upside Salary: ethos and how it&nbsp;works</b><em>Why we pay a share of revenue instead of equity, the rates, and what it can add up&nbsp;to.</em></span><i>&#8594;</i></a>
       </div>
+      <div class="ob-1099-only">
+      <h2 class="hgh"><span class="hn">03</span>Make it&nbsp;official</h2>
+      <div class="hcs">
+        <a class="hc hcsign" href="agreement/#sign"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h18l8 8v28H12z" fill="none" stroke="#1F4FE0" stroke-width="2.2" stroke-linejoin="round"/><path d="M30 6v8h8M18 22h14M18 28h14" fill="none" stroke="#1F4FE0" stroke-width="2.2"/><path d="M18 35c3-4 5 2 8-2s4 1 6 0" fill="none" stroke="#FF5A3C" stroke-width="2" stroke-linecap="round"/></svg><span><b>Sign your agreement</b><em>The last step. Your title and pay are already filled&nbsp;in.</em></span><i>&#8594;</i></a>
+      </div>
+      </div>
       <div class="ob-signed-only">
       <h2 class="hgh"><span class="hn">03</span>You&#8217;re in. Start&nbsp;here.</h2>
       <div class="hcs">
@@ -1043,8 +1061,8 @@ body.ob-in .mypay[hidden]{display:none!important}
 <script>
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll('.rv,.an').forEach(function(el){io.observe(el)})})();
 </script>
-<script src="terms.js?v=1"></script>
-<script src="ob.js?v=2"></script>
+<script src="terms.js?v=f5789a3b"></script>
+<script src="ob.js?v=0b5b1935"></script>
 <script>/* LAIR open tracking */(function(){var team=false;try{if(/[?&]team=1/.test(location.search))localStorage.setItem('lair_team','1');team=localStorage.getItem('lair_team')==='1';}catch(e){}if(team||location.hostname.indexOf('localairegistry.com')<0)return;var s='salesops-join';try{(new Image()).src='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec?p='+encodeURIComponent(s)+'&e=open&t='+(+new Date());}catch(e){}})();</script>
 </body>
 </html>

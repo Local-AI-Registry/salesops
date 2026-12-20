@@ -951,6 +951,18 @@ body.ob-in .mypay[hidden]{display:none!important}
 #disctext.filled{font-weight:inherit}
 .obfinal .obstep{margin:30px 0 26px!important;color:#FFB4A3;line-height:1.5}
 .hubs .hcs + .hgh,.hubs .hcs + .ob-signed-only .hgh,.hubs .ob-signed-only + .hgh{margin-top:44px}
+/* sticky sign pill */
+.obstick{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:16px;background:var(--blue);color:#fff;text-decoration:none;border-radius:999px;padding:12px 14px 12px 24px;box-shadow:0 10px 30px rgba(31,79,224,.35),0 0 0 6px rgba(31,79,224,.15);font-family:var(--text);transition:opacity .25s,transform .25s;max-width:calc(100% - 28px);box-sizing:border-box}
+.obstick span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.obstick b{font:700 16px/1.2 var(--head);white-space:nowrap}
+.obstick em{font-style:normal;font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.obstick i{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-style:normal;font-size:18px;font-weight:700}
+.obstick.hide{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+body.ob-stick{padding-bottom:90px}
+body.ob-preview .obstick{bottom:64px}
+@media print{.obstick{display:none}}
+.hc.hcsign{background:var(--blue);border-color:var(--blue)}.hc.hcsign b,.hc.hcsign em,.hc.hcsign i{color:#fff!important}.hc.hcsign em{opacity:.85}.hc.hcsign svg *{stroke:#fff}
+.hubs .ob-1099-only>.hgh,.hubs .ob-signed-only>.hgh{margin-top:44px}
 .tc .wrap.wide{max-width:1120px}
 .gatebox{max-width:420px;margin:30px auto 0;display:flex;flex-direction:column;align-items:center;gap:14px}
 .pcform,.inv{display:flex;flex-direction:column;gap:12px;width:100%;text-align:left}
@@ -1332,6 +1344,117 @@ details.log summary{cursor:pointer;font-weight:600;color:#4B5563}
 .bub .vc{display:block;margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.18);font-size:12px;font-weight:600}
 .tc .mbox{align-items:flex-end}.tc .mbox textarea{height:44px;min-height:44px;box-sizing:border-box;line-height:1.4}
 .tc .mbox button{height:44px}
+
+/* ================= Intercom-style console ================= */
+body.ib-on .bar,body.ib-on .nav,body.ib-on footer,body.ib-on .foot{display:none!important}
+body.ib-on{background:#F4F5F7;overflow:hidden}
+.ib{position:fixed;inset:0;display:flex;flex-direction:column;background:#F4F5F7;font-family:var(--text)}
+.ib[hidden]{display:none}
+.ibtop{flex:none;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;background:#fff;border-bottom:1px solid #E6E8EC}
+.ibl{display:flex;align-items:center;gap:10px;min-width:0}
+.ibmark svg{width:26px;height:26px;display:block}
+.ibname{font:700 17px/1 var(--head);color:var(--ink);margin-right:14px}
+.ibtabs{display:flex;gap:4px;background:#F1F3F6;border-radius:999px;padding:3px}
+.ibtabs button{border:0;background:none;border-radius:999px;padding:7px 14px;font:600 14px/1 var(--text);color:#4B5563;cursor:pointer}
+.ibtabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(11,26,46,.12)}
+.ibr{display:flex;align-items:center;gap:12px}
+.ibr .ctaw{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.ibr .inv-cta{height:40px;padding:0 18px;font-size:14px;border-radius:999px;display:inline-flex;align-items:center}
+.ibr .capnote{font-size:11px;color:#8C94A3}
+.meimg{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.meimg[hidden]{display:none}
+.ibview{flex:1;min-height:0}
+.ibin{display:grid;grid-template-columns:320px minmax(0,1fr) 340px}
+.ibpipe{overflow-y:auto;padding:24px 0}
+.ibpipe[hidden],.ibin[hidden]{display:none}
+/* left: people */
+.ibp{background:#fff;border-right:1px solid #E6E8EC;display:flex;flex-direction:column;min-height:0}
+.ibph{padding:12px;border-bottom:1px solid #EEF0F3;display:flex;flex-direction:column;gap:8px}
+.ibph input,.ibph select{height:38px;border:1px solid #DDE1E6;border-radius:10px;padding:0 12px;font:400 14px/1 var(--text);background:#F8F9FB;width:100%;box-sizing:border-box}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid #E1E4E9;background:#fff;border-radius:999px;padding:5px 10px;font:600 12px/1 var(--text);color:#4B5563;cursor:pointer}
+.chips button em{font-style:normal;color:#8C94A3;margin-left:2px}
+.chips button.on{background:#0B1A2E;border-color:#0B1A2E;color:#fff}.chips button.on em{color:#C9D2E0}
+.chips button[hidden]{display:none}
+.ibrows{overflow-y:auto;flex:1}
+.pr{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;border-bottom:1px solid #F0F1F4;background:#fff;padding:12px 14px;cursor:pointer;font:inherit;position:relative}
+.pr:hover{background:#F7F8FA}.pr.on{background:#EEF3FF;box-shadow:inset 3px 0 0 var(--blue)}
+.pr .av{flex:none;width:36px;height:36px;font-size:13px}
+.prm{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.prt{display:flex;justify-content:space-between;gap:8px}
+.prt b{font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prt time{font-size:11px;color:#8C94A3;flex:none}
+.prs{font-size:12px;font-weight:600;color:#4B5563;display:flex;align-items:center;gap:6px}
+.prx{font-size:13px;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr.unread .prt b,.pr.unread .prx{color:var(--ink);font-weight:700}
+.badge{position:absolute;right:14px;bottom:16px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;background:#C9CED6}
+.dot.green{background:#2E9E5B}.dot.amber{background:#E6A23C}.dot.red{background:#D9442F}.dot.blue{background:#1F4FE0}.dot.gray{background:#C9CED6}
+.ibp .empty{padding:20px;color:#8C94A3;font-size:14px}
+/* middle: conversation + activity */
+.ibc{display:flex;flex-direction:column;min-height:0;min-width:0;background:#F7F8FA}
+.ibempty{margin:auto;text-align:center;color:#8C94A3;padding:30px}.ibempty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.ch3{flex:none;display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fff;border-bottom:1px solid #E6E8EC;min-height:60px;box-sizing:border-box}
+.ch3 .av{width:36px;height:36px;font-size:13px}
+.chn{flex:1;min-width:0;display:flex;flex-direction:column}
+.chn b{font-size:15px;color:var(--ink)}.chn span{font-size:12px;color:#4B5563;display:flex;align-items:center;gap:6px}
+.ibback,.ibback2{display:none;border:0;background:none;color:var(--blue);font-size:24px;cursor:pointer;padding:0 6px 0 0}
+#ibinfo{display:none}
+.b.sm{height:34px;padding:0 14px;font-size:13px;border-radius:999px;display:inline-flex;align-items:center}
+.tl{flex:1;overflow-y:auto;padding:18px 20px 10px;display:flex;flex-direction:column;gap:10px}
+.tday{align-self:center;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8C94A3;margin:8px 0 2px}
+.tl .bub{max-width:min(78%,520px)}
+.tl .bub .who{font-size:11px;color:#8C94A3;margin-bottom:3px}
+.tact{align-self:stretch;display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #E6E8EC;border-radius:12px;padding:10px 12px;max-width:620px;margin:0 auto;width:100%;box-sizing:border-box}
+.tact>i{flex:none;width:8px;height:8px;border-radius:50%;background:#1F4FE0;margin-top:6px}
+.tact.good>i{background:#2E9E5B}.tact.good{border-color:#BFE3C9;background:#F3FAF5}
+.tact>div{flex:1;min-width:0}.tact b{display:block;font-size:13px;color:var(--ink)}.tact span{font-size:12px;color:#6B7280}
+.tact ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+.tact li{font-size:12px;color:#4B5563}.tact li .hot{color:#B42318;font-size:12px}
+.tact time{font-size:11px;color:#8C94A3;flex:none}
+.comp{flex:none;display:flex;gap:8px;align-items:flex-end;padding:10px 14px 4px;background:#fff;border-top:1px solid #E6E8EC}
+.comp textarea{flex:1;resize:none;border:1px solid #D5D9DF;border-radius:20px;padding:10px 14px;font:400 15px/1.4 var(--text);height:44px;min-height:44px;max-height:140px;box-sizing:border-box}
+.comp .cta{height:44px;border-radius:999px;padding:0 20px;font-size:15px;display:inline-flex;align-items:center}
+.compn{flex:none;margin:0;padding:2px 16px 10px;background:#fff;font-size:12px;color:#8C94A3}
+/* right: profile + insights */
+.ibi{background:#fff;border-left:1px solid #E6E8EC;overflow-y:auto;padding:18px 16px 30px;min-height:0}
+.pih{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding-bottom:12px}
+.pih .av{width:56px;height:56px;font-size:18px}
+.pih h2{margin:6px 0 0;font:700 18px/1.2 var(--head);color:var(--ink)}.pih p{margin:0;font-size:13px;color:#6B7280}
+.pact{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.ibi .ins{margin:10px 0 0}
+.pdl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:16px 0 0;font-size:13px}
+.pdl dt{color:#8C94A3}.pdl dd{margin:0;color:var(--ink);word-break:break-word}
+.ph{font:700 12px/1 var(--text);letter-spacing:.08em;text-transform:uppercase;color:#8C94A3;margin:22px 0 10px}
+.psteps{list-style:none;margin:0;padding:0 0 0 4px}
+.psteps li{display:flex;align-items:baseline;gap:8px;padding:5px 0;font-size:13px;position:relative}
+.psteps li i{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid #C9CED6;background:#fff;position:relative;top:1px}
+.psteps li.on i{background:#1F4FE0;border-color:#1F4FE0}.psteps li.stop i{background:#FF5A3C;border-color:#FF5A3C}
+.psteps li b{font-weight:600;color:#9AA1AD}.psteps li.on b{color:var(--ink)}
+.psteps li span{margin-left:auto;font-size:12px;color:#8C94A3}.psteps li.stop span{color:#FF5A3C;font-weight:600}
+.ibi .peek{margin-top:0}
+.ibi textarea{width:100%;box-sizing:border-box;border:1px solid #DDE1E6;border-radius:10px;padding:10px;font:400 14px/1.4 var(--text);margin-bottom:8px}
+.pdanger{margin-top:26px;padding-top:16px;border-top:1px solid #F0F1F4;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pdanger span{font-size:12px;color:#8C94A3}
+.ibi .dsig{margin-top:16px}
+.ib .fab{display:none}
+@media (max-width:1180px){.ibin{grid-template-columns:280px minmax(0,1fr)}.ibi{display:none}#ibinfo{display:inline-flex}
+  body.ib-info .ibi{display:block;position:fixed;top:60px;right:0;bottom:0;width:min(380px,100%);z-index:40;box-shadow:-10px 0 30px rgba(11,26,46,.15)}
+  body.ib-info .ibback2{display:inline}}
+@media (max-width:760px){
+  .ibtop{height:56px;padding:0 12px}.ibname{display:none}.ibr .ctaw{display:none}.meimg{display:none}
+  .ibin{grid-template-columns:1fr}.ibc{display:none}
+  body.ib-sel .ibp{display:none}body.ib-sel .ibc{display:flex}
+  .ibback{display:inline}
+  body.ib-info .ibi{top:56px;width:100%}
+  .ib .fab{display:flex;position:fixed;right:16px;bottom:18px;left:auto;width:auto;border-radius:999px;padding:0 20px;height:52px;align-items:center;gap:6px;z-index:30}
+  body.ib-sel .ib .fab{display:none}
+  .ib .fab .capnote{display:none}
+  .tl{padding:14px 12px}
+}
+.ibr .ctaw{flex-direction:row-reverse;align-items:center;gap:10px}
+.ibr .capnote{max-width:150px;text-align:right;line-height:1.3}
+.ibback2{font-size:15px!important;font-weight:600;align-self:flex-start;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -1363,14 +1486,13 @@ details.log summary{cursor:pointer;font-weight:600;color:#4B5563}
   </section>
 
   <!-- APP -->
-  <section class="sec app" id="app" hidden>
-    <div class="wrap wide">
-      <div class="whead">
-        <div class="wme"><img id="meimg" alt=""><div><span class="eye">Onboarding console</span><h1 class="wh">Welcome, <span id="mename"></span>.</h1></div></div>
-        <div class="whr"><div class="ctaw"><button class="cta inv-cta" id="invopen" type="button">+ Invite someone</button><span class="capnote" data-cap></span></div><button class="lnk" id="signout" type="button">Sign out</button></div>
-      </div>
-
-      <div class="grid2">
+  <section class="ib" id="app" hidden>
+    <header class="ibtop">
+      <div class="ibl"><span class="ibmark"><svg viewBox="14 10 76 76" aria-hidden="true"><path d="M14 86 L14 10 L39.3 35.3 L38 62 L64.7 60.7 L90 86 Z" fill="#1F4FE0"/><path d="M14 86 L14 66 L34 86 Z" fill="#FF5A3C"/></svg></span><b class="ibname">Onboarding</b>
+        <nav class="ibtabs" role="tablist"><button type="button" class="on" data-view="inbox">People</button><button type="button" data-view="pipe">Pipeline</button></nav></div>
+      <div class="ibr"><div class="ctaw"><button class="cta inv-cta" id="invopen" type="button">+ Invite someone</button><span class="capnote" data-cap></span></div>
+        <img id="meimg" alt="" class="meimg"><span id="mename" hidden></span><button class="lnk" id="signout" type="button">Sign out</button></div>
+    </header>
         <form class="inv" id="invform" novalidate role="dialog" aria-modal="true" aria-labelledby="invtitle">
           <div class="invbox">
           <div class="invhd">
@@ -1434,6 +1556,22 @@ details.log summary{cursor:pointer;font-weight:600;color:#4B5563}
           </div>
         </form>
 
+    <div class="ibview ibin" id="vinbox">
+      <aside class="ibp" aria-label="People">
+        <div class="ibph"><input id="q" type="search" placeholder="Search people">
+          <div class="chips" id="fchips"><button type="button" class="on" data-f="all">All <em id="c-all"></em></button><button type="button" data-f="nudge">Needs a nudge <em id="c-nudge"></em></button><button type="button" data-f="unopened">Not opened <em id="c-unopened"></em></button><button type="button" data-f="opened">Reading <em id="c-opened"></em></button><button type="button" data-f="signed">Signed <em id="c-signed"></em></button><button type="button" data-f="canceled">Canceled <em id="c-canceled"></em></button></div>
+          <select id="fby" aria-label="Invited by"><option value="">Invited by anyone</option></select></div>
+        <div class="ibrows" id="rows"></div>
+        <p class="empty" id="empty" hidden>No one here. Tap + Invite someone to start.</p>
+      </aside>
+      <section class="ibc" id="pconv" aria-label="Conversation and activity">
+        <div class="ibempty"><b>Pick someone on the left</b><span>Their texts with Marcus and everything they did shows up here.</span></div>
+      </section>
+      <aside class="ibi" id="pinfo" aria-label="Profile and insights"></aside>
+    </div>
+
+    <div class="ibview ibpipe" id="vpipe" hidden>
+      <div class="wrap wide">
         <div class="card pipe">
           <h2 class="ch">Pipeline</h2>
           <div class="kpis">
@@ -1449,50 +1587,16 @@ details.log summary{cursor:pointer;font-weight:600;color:#4B5563}
           </details>
         </div>
       </div>
-
-      <button type="button" class="fab" id="fab">+ Invite someone <span class="capnote" data-cap></span></button>
-      <div class="card msgs" id="msgs">
-        <div class="mhd"><h2 class="ch">Messages</h2><span class="msub">Texts from Marcus Hale over iMessage. They see Marcus; your team sees everything here.</span></div>
-        <div class="mwrap">
-          <div class="mlist" id="mlist"></div>
-          <div class="mpane" id="mpane"><p class="cs mempty">Pick a conversation.</p></div>
-        </div>
-      </div>
-
-      <div class="card list">
-        <div class="lh2">
-          <h2 class="ch">People</h2>
-          <div class="filters">
-            <input id="q" type="search" placeholder="Search name or email">
-            <button type="button" class="ftog" id="ftog" aria-expanded="false">Filters</button>
-            <select id="frole"><option value="">All roles</option><option>Sales rep</option><option>Referral partner</option></select>
-            <select id="ftype"><option value="">1099 and W-2</option><option>1099</option><option>W-2</option></select>
-            <select id="fby"><option value="">Anyone on the team</option></select>
-            <select id="fstage"><option value="">Every stage</option><option value="invited">Invited</option><option value="opened">Opened</option><option value="signed">Signed</option></select>
-          </div>
-        </div>
-        <div id="rows"></div>
-        <details class="trash" id="trash" hidden><summary>Canceled invites (<span id="trashn">0</span>)</summary><p class="cs">Their links no longer work. Restore brings them back. Delete forever removes them and their activity.</p><div id="trashrows"></div></details>
-        <p class="empty" id="empty" hidden>No one here yet. Send your first invite above.</p>
-      </div>
     </div>
+    <button type="button" class="fab" id="fab">+ Invite <span class="capnote" data-cap></span></button>
   </section>
-
-  <!-- DETAIL -->
-  <div class="drawer" id="drawer" hidden>
-    <div class="dscrim" data-close></div>
-    <div class="dpanel" role="dialog" aria-modal="true" aria-labelledby="dname">
-      <button class="dx" type="button" data-close aria-label="Close">&times;</button>
-      <div id="dbody"></div>
-    </div>
-  </div>
 </main>
 
 <script>
 
 </script>
-<script src="join/terms.js?v=1"></script>
-<script src="team.js?v=2"></script>
+<script src="join/terms.js?v=f5789a3b"></script>
+<script src="team.js?v=73cf0cde"></script>
 <script>/* LAIR open tracking */(function(){var team=false;try{if(/[?&]team=1/.test(location.search))localStorage.setItem('lair_team','1');team=localStorage.getItem('lair_team')==='1';}catch(e){}if(team||location.hostname.indexOf('localairegistry.com')<0)return;var s='salesops-team';try{(new Image()).src='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec?p='+encodeURIComponent(s)+'&e=open&t='+(+new Date());}catch(e){}})();</script>
 </body>
 </html>
