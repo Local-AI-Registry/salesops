@@ -2115,6 +2115,12 @@ body.ib-on{background:#F4F5F7;overflow:hidden}
 .plead li.s-intro{border-left-color:#7C6BF0}.plead li.s-booked{border-left-color:#1F4FE0}.plead li.s-signed{border-left-color:#2F9E6E}
 .plead b{color:#0B1A2E}.plead em{float:right;font-style:normal;font-weight:600;color:#1F4FE0;font-size:12px}
 .plead span{display:block;color:#5a6474;margin-top:2px}.plead p{margin:6px 0 0;color:#46526A}
+
+.review > div{position:relative;padding-right:62px!important}
+.redit{right:10px!important}
+.redit{position:absolute;right:0;top:50%;transform:translateY(-50%);border:0;background:none;color:#1F4FE0;font:600 13px/1 Hanken Grotesk,Arial,sans-serif;padding:8px 6px;cursor:pointer}
+.redit:hover{text-decoration:underline}
+.tlim.hit{color:#B42318;font-weight:600}
 </style>
 </head>
 <body>
@@ -2170,10 +2176,11 @@ body.ib-on{background:#F4F5F7;overflow:hidden}
           </div>
 
           <div class="step" data-step="2" hidden>
-            <p class="cs">Pick the one that fits. You can fine-tune the pay on the next&nbsp;step.</p>
+            <p class="cs">Pick a starting plan. You can change any number on the next step or from the review, within the allowed&nbsp;limits.</p>
             <div class="kinds">
               <button type="button" class="kind" data-preset="ref"><b>New referral partner</b><span>Sends us names. We do the rest. 5% while the client&nbsp;stays.</span></button>
               <button type="button" class="kind on" data-preset="std"><b>Sales rep</b><span>Refers, books and closes. 5%, 10% or 15% depending on how much they&nbsp;do.</span></button>
+              <button type="button" class="kind" data-preset="ind"><b>Independent rep</b><span>Aneesh&rsquo;s plan. 5% to refer, 10% if they close it themselves, plus 10% of a Lumis brand&rsquo;s first year. No quota, no&nbsp;territory.</span></button>
               <button type="button" class="kind" data-preset="max"><b>Tenured rep</b><span>Experienced closer. Sales rep pay plus 25% of the first 3 months. The most we&nbsp;offer.</span></button>
             </div>
             <div class="seg" role="radiogroup" aria-label="Employment type"><span>Paid as</span><button type="button" class="on" data-type="1099">1099 contractor</button><button type="button" data-type="W-2">W-2 employee</button></div>
@@ -2189,7 +2196,7 @@ body.ib-on{background:#F4F5F7;overflow:hidden}
               <label>They report to<select id="ireports"><option value="Steve Lee, Chief Executive Officer, Local AI Registry">Steve Lee, CEO</option><option value="Aneesh Patel, Co-founder and Chief Executive Officer, Lumis Cognition" selected>Aneesh Patel, CEO of Lumis</option><option value="Bridgette DeBrino, VP of Marketing and Sales">Bridgette DeBrino, VP of Sales</option><option value="Eric Sim, Chief Operating Officer">Eric Sim, COO</option></select></label>
               <details class="tadv"><summary>Change the percentages</summary><div class="tgrid" id="tmain"></div></details>
               <details class="tadv"><summary>Agreement fine print <span class="sm">(already filled in)</span></summary><div class="tgrid" id="tadv"></div></details>
-              <div class="presets" hidden><button type="button" class="pchip" data-preset="ref"></button><button type="button" class="pchip on" data-preset="std"></button><button type="button" class="pchip" data-preset="max"></button></div>
+              <div class="presets" hidden><button type="button" class="pchip" data-preset="ref"></button><button type="button" class="pchip on" data-preset="std"></button><button type="button" class="pchip" data-preset="max"></button><button type="button" class="pchip" data-preset="ind"></button></div>
             </fieldset>
           </div>
 
@@ -2265,7 +2272,7 @@ body.ib-on{background:#F4F5F7;overflow:hidden}
 
 </script>
 <script src="join/terms.js?v=f5789a3b"></script>
-<script src="team.js?v=df961d5b"></script>
+<script src="team.js?v=d45db439"></script>
 <script>/* LAIR open tracking */(function(){var team=false;try{if(/[?&]team=1/.test(location.search))localStorage.setItem('lair_team','1');team=localStorage.getItem('lair_team')==='1';}catch(e){}if(team||location.hostname.indexOf('localairegistry.com')<0)return;var s='salesops-team';try{(new Image()).src='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec?p='+encodeURIComponent(s)+'&e=open&t='+(+new Date());}catch(e){}})();</script>
 </body>
 </html>
