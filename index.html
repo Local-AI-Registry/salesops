@@ -2123,6 +2123,13 @@ body.ib-on{background:#F4F5F7;overflow:hidden}
 .tlim.hit{color:#B42318;font-weight:600}
 .bub.grp{border:1.5px dashed #9FB4F5}.bub.out.grp{background:#EEF2FE;color:#0B1A2E}
 .compn.stop{color:#B42318;font-weight:600;background:#FDEDEA;border-radius:10px;padding:10px 12px}
+
+.card.auto summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.card.auto summary::-webkit-details-marker{display:none}
+.card.auto summary span{font-size:13px;color:#5a6474}
+.autol{margin:12px 0 6px;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.45}
+.autol b{display:block;color:#0B1A2E}.autol span{color:#46526A}
+.autonote{font-size:13.5px;line-height:1.45;color:#46526A;background:#F6F7F9;border-radius:10px;padding:10px 12px;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -2242,6 +2249,19 @@ body.ib-on{background:#F4F5F7;overflow:hidden}
 
     <div class="ibview ibpipe" id="vpipe" hidden>
       <div class="wrap wide">
+        <details class="card auto" open>
+          <summary><b>What Marcus does on his own</b><span>Every text Marcus sends, and when</span></summary>
+          <ol class="autol">
+            <li><b>You send an invite</b><span>Email with their package, plus a short hello text from Marcus. No links in that first text (iMessage blocks links until they reply).</span></li>
+            <li><b>They text back for the first time</b><span>Marcus sends their package link (or their hub link if they already signed) and his contact card.</span></li>
+            <li><b>Any text from them</b><span>Marcus answers in a few seconds as their coach: questions, pay, what to say, next step. If they want help, he offers a group text with Bridgette, Steve or Aneesh, and starts it when they say yes.</span></li>
+            <li><b>They sign</b><span>Welcome text with their hub and the three things to do first.</span></li>
+            <li><b>First week after signing</b><span>Up to 5 tips, one at a time: training, LinkedIn, Instagram, Near me, first lead. Weekdays 9 to 5 Pacific only, skipped if they texted in the last 12 hours or already did that step.</span></li>
+            <li><b>You text from here</b><span>Your text goes out as Marcus, and Marcus stays quiet for 30 minutes so you two don&rsquo;t talk over each other.</span></li>
+          </ol>
+          <p class="autonote"><b>The one hard limit:</b> Marcus can send 4 texts in a row before the person has to text him back. That&rsquo;s the texting service&rsquo;s rule, not ours. Automatic texts stop at 3 so you always keep the last one. Group texts don&rsquo;t count toward it. When someone hits the limit, their chat says so and Send is paused.</p>
+          <p class="autonote"><b>Group texts:</b> replies in a group show up in each person&rsquo;s chat here, marked &ldquo;In the group text&rdquo;. Marcus doesn&rsquo;t answer inside groups. You get a Slack and email ping instead.</p>
+        </details>
         <div class="card aic" id="aic">
           <h2 class="ch">AI credit</h2>
           <p class="aisub">Gemini runs Marcus's replies, suggested replies and the AI check in Near me. Google doesn't share the balance, so this is our estimate from every call we make. You'll get an email when it's 10 days from running out.</p>
