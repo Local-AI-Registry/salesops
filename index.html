@@ -1666,6 +1666,10 @@ body.wmod-on{overflow:hidden}
 .lconf{margin:6px 0 0;font-size:13.5px;color:#8C94A3}.s-signed .lconf{color:#1F7A3A}
 .lfun{grid-template-columns:repeat(5,1fr)!important}
 @media (max-width:480px){.lfun{grid-template-columns:repeat(3,1fr)!important}}
+.win h3,.wbox h2,details.dcheck>summary b{text-wrap:balance}
+.gchips{display:grid;grid-template-columns:repeat(5,1fr)}.gchips button{min-width:0}
+.wsent{border:1.5px solid var(--blue)!important;border-radius:999px;padding:12px 20px!important;width:100%;margin-top:12px!important}
+details.dcheck>summary{text-align:left;align-items:flex-start}
 .tc .wrap.wide{max-width:1120px}
 .gatebox{max-width:420px;margin:30px auto 0;display:flex;flex-direction:column;align-items:center;gap:14px}
 .pcform,.inv{display:flex;flex-direction:column;gap:12px;width:100%;text-align:left}
@@ -2203,6 +2207,12 @@ body.ib-on{background:#F4F5F7;overflow:hidden}
 .tobar{display:flex;align-items:center;gap:6px;padding:8px 0 0;font-size:13px;color:#8C94A3}.tobar span{margin-right:4px}.tobar button{border:1px solid #D9DEE7;background:#fff;color:#46526A;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.tobar button.on{background:#0B1A2E;border-color:#0B1A2E;color:#fff}
 
 .bub.grp .who{color:#6B4FD8;font-weight:600}.bub.in.grp p{background:#EFEBFD}
+.flag{font-style:normal;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;white-space:nowrap}
+.flag.late{background:#FDECE8;color:#C2410C}.flag.go{background:#E6F4EA;color:#1F7A3A}
+.pms{list-style:none;margin:6px 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pms li{border:1px solid #E5E8EE;border-radius:10px;padding:8px;font-size:12.5px;display:flex;flex-direction:column;gap:2px}
+.pms li b{color:#0B1A2E}.pms li span{color:#8C94A3}.pms li.ok{border-color:#BFE3C9}.pms li.ok span{color:#1F7A3A}.pms li.late{border-color:#F3C2B8}.pms li.late span{color:#C2410C}
+.lconfb{margin-top:8px}
 </style>
 </head>
 <body>
@@ -2330,10 +2340,14 @@ body.ib-on{background:#F4F5F7;overflow:hidden}
             <li><b>Any text from them</b><span>Marcus answers in a few seconds as their coach: questions, pay, what to say, next step. If they want help, he offers a group text with Bridgette, Steve or Aneesh, and starts it when they say yes.</span></li>
             <li><b>They sign</b><span>Welcome text with their hub and the three things to do first.</span></li>
             <li><b>First week after signing</b><span>Up to 5 tips, one at a time: training, LinkedIn, Instagram, Near me, first lead. Weekdays 9 to 5 Pacific only, skipped if they texted in the last 12 hours or already did that step.</span></li>
+            <li><b>Every Monday and Friday</b><span>Monday morning: &ldquo;What&rsquo;s your number this week?&rdquo; Friday afternoon: how many owners they reached against their number. Never more than one automatic text a day.</span></li>
+            <li><b>First 45 days</b><span>If a rep misses a milestone (first lead by day 7, first booked call by day 14, first close by day 45), Bridgette gets an email and Slack to nudge them personally. Marcus doesn&rsquo;t send another automatic text for it.</span></li>
+            <li><b>Monday 8am</b><span>Bridgette gets one summary: each rep&rsquo;s number last week, what they did, this week&rsquo;s number, and who&rsquo;s behind.</span></li>
             <li><b>You text from here</b><span>Your text goes out as Marcus, and Marcus stays quiet for 30 minutes so you two don&rsquo;t talk over each other.</span></li>
           </ol>
           <p class="autonote"><b>The one hard limit:</b> Marcus can send 4 texts in a row before the person has to text him back. That&rsquo;s the texting service&rsquo;s rule, not ours. Automatic texts stop at 3 so you always keep the last one. Group texts don&rsquo;t count toward it. When someone hits the limit, their chat says so and Send is paused.</p>
-          <p class="autonote"><b>Group texts:</b> replies in a group show up in each person&rsquo;s chat here, marked &ldquo;In the group text&rdquo;. Marcus doesn&rsquo;t answer inside groups. You get a Slack and email ping instead.</p>
+          <p class="autonote"><b>Group texts:</b> everything said in a group shows up in the rep&rsquo;s chat here, with who said it. If someone in the group asks Marcus something by name, he answers in the group. You can also reply to the group from here: pick &ldquo;The group text&rdquo; above the message box.</p>
+          <p class="autonote"><b>Closes:</b> when a rep marks a lead Signed, confirm it on their profile. Only confirmed closes count for points and the first-close milestone.</p>
         </details>
         <div class="card aic" id="aic">
           <h2 class="ch">AI credit</h2>
@@ -2367,7 +2381,7 @@ body.ib-on{background:#F4F5F7;overflow:hidden}
 
 </script>
 <script src="join/terms.js?v=f5789a3b"></script>
-<script src="team.js?v=247aa9ee"></script>
+<script src="team.js?v=5fb427e5"></script>
 <script>/* LAIR open tracking */(function(){var team=false;try{if(/[?&]team=1/.test(location.search))localStorage.setItem('lair_team','1');team=localStorage.getItem('lair_team')==='1';}catch(e){}if(team||location.hostname.indexOf('localairegistry.com')<0)return;var s='salesops-team';try{(new Image()).src='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec?p='+encodeURIComponent(s)+'&e=open&t='+(+new Date());}catch(e){}})();</script>
 </body>
 </html>
