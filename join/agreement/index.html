@@ -783,6 +783,8 @@ a.pfr em{display:block;font-style:normal;font:700 13px/1 var(--head);color:var(-
 .morel{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .morel a{color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:12px 18px;text-decoration:none;font-weight:600;font-size:15px;min-height:46px;display:inline-flex;align-items:center}
 @media (max-width:700px){.nextr{grid-template-columns:minmax(0,1fr);max-width:480px}}
+
+[data-term-hide-zero][hidden],[data-term-plan-row][hidden],body.ob-in [data-term-hide-zero][hidden],body.ob-in [data-term-plan-row][hidden]{display:none!important}
 a.lumis{color:var(--ink)}
 .back{display:inline-flex;align-items:center;min-height:44px;font:600 15px/1 var(--text);color:var(--blue);text-decoration:none;margin-bottom:10px}
 .fw2{max-width:640px;margin:36px auto 0}
@@ -1834,7 +1836,7 @@ details.dcheck>summary{text-align:left;align-items:flex-start}
 <script>
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll('.rv,.an').forEach(function(el){io.observe(el)})})();
 </script>
-<script src="../terms.js?v=1274e94b"></script>
+<script src="../terms.js?v=6837b24e"></script>
 <script src="../ob.js?v=c668cc7d"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap">
 <script src="../rep.js?v=314b7d6f" defer></script>
