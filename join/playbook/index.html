@@ -1779,6 +1779,71 @@ details.on .sgdone{background:#2F9E6E;border-color:#2F9E6E;box-shadow:inset 0 0 
 .tcard>span:nth-child(2){flex:1 1 0;min-width:0}
 .pcard.tcard{display:block}.tcr{display:flex;align-items:center;gap:12px;text-align:left}.tcr>span:nth-child(2){flex:1;min-width:0}.tcard .cta{display:block;text-align:center;margin-top:12px;width:auto}
 .pcard.tcard{padding:16px!important}.tcard .cta{width:100%!important;box-sizing:border-box;padding:12px 16px}
+/* ---- Today: one thing to do ---- */
+.today{background:var(--ink);color:#fff;border-radius:22px;padding:22px 22px 18px;margin:0 0 16px;box-shadow:var(--shadow)}
+.today .dkick{color:#9FB4F5}
+.today h2{font:600 26px/1.18 var(--head);margin:8px 0 8px;color:#fff;letter-spacing:-.01em;text-wrap:balance}
+.today p{color:#C9D2E3;margin:0 0 16px;font-size:16px;line-height:1.5}
+.today .tbtn{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.today .cta{background:#fff;color:var(--ink)}
+.today .tsk{color:#C9D2E3}
+.today .tfoot{margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#AEB8CC}
+.today .tfoot b{color:#fff}.today .tfoot a{color:#9FB4F5;font-weight:600;text-decoration:none;white-space:nowrap}
+.tsk{background:none;border:0;padding:10px 4px;font:600 15px var(--text);color:var(--blue);cursor:pointer}
+/* ---- level card goal button ---- */
+button.lvl2{background:rgba(255,255,255,.12);border:0;border-radius:14px;padding:8px 12px;color:inherit;font:inherit;cursor:pointer;text-align:right}
+/* ---- first 45 days ---- */
+.miles{margin:0 0 16px}
+.miles ol{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.miles li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.miles li i{width:28px;height:28px;border-radius:50%;background:var(--blueT);color:var(--blue);display:grid;place-items:center;font:700 13px/1 var(--text);font-style:normal}
+.miles li b{color:var(--ink);font-size:14px;line-height:1.25}.miles li em{font-style:normal;color:var(--mute);font-size:13px}
+.miles li.ok i{background:#1F7A3A;color:#fff}.miles li.ok em{color:#1F7A3A}
+.miles li.late{border-color:#F3C2B8}.miles li.late i{background:#FDECE8;color:#C2410C}.miles li.late em{color:#C2410C}
+/* ---- get set up (collapsed) ---- */
+details.dcheck>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+details.dcheck>summary::-webkit-details-marker{display:none}
+details.dcheck>summary b{font:600 20px/1.2 var(--head);color:var(--ink)}
+details.dcheck>summary em{font-style:normal;color:var(--mute);font-size:14px}
+details.dcheck[open]>summary{margin-bottom:14px}
+details.dcheck>summary::after{content:"Show steps";color:var(--blue);font-weight:600;font-size:14px;margin-top:4px}
+details.dcheck[open]>summary::after{content:"Hide steps"}
+/* ---- modal ---- */
+body.wmod-on{overflow:hidden}
+.wmod{position:fixed;inset:0;z-index:200;background:rgba(11,26,46,.55);display:flex;align-items:flex-end;justify-content:center}
+.wbox{position:relative;background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom))}
+@media (min-width:700px){.wmod{align-items:center}.wbox{border-radius:22px}}
+.wbox h2{font:600 24px/1.2 var(--head);color:var(--ink);margin:6px 0 8px;padding-right:30px}
+.wbox .wsub{color:var(--mute);font-size:15px;line-height:1.5;margin:0 0 14px}
+.wx{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:var(--paper,#F4F6FA);font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+.wrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.wrow input,.wrow select,#wtxt{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:12px;font:16px var(--text);color:var(--ink);background:#fff}
+#wtxt{line-height:1.45;resize:vertical;margin:0 0 8px}
+.wbox .cta{margin-top:8px}.wbox .tbtn{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.wsent{display:block;margin:10px 0 0}.wsent.pulse{animation:wpulse 1.2s ease 3}
+@keyframes wpulse{50%{transform:scale(1.06)}}
+.gchips{display:flex;flex-wrap:wrap;gap:10px}
+.gchips button{min-width:64px;height:56px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font:700 20px var(--head);color:var(--ink);cursor:pointer}
+.gchips button.on,.gchips button:hover{border-color:var(--blue);background:var(--blueT);color:var(--blue)}
+.wmod.wfull .wbox{max-width:620px;padding:52px 12px 16px}
+.wbig{width:100%;border-radius:12px;display:block;margin:0 0 10px}
+/* ---- wins ---- */
+.wins{display:grid;gap:16px}
+@media (min-width:900px){.wins{grid-template-columns:1fr 1fr}}
+.win{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.wimg{display:block;border:0;padding:0;background:#F4F6FA;cursor:zoom-in;max-height:300px;overflow:hidden}
+.wimg img{width:100%;display:block;object-fit:cover;object-position:top}
+.wtx{padding:18px 18px 20px}
+.wwho{font-size:13px;color:var(--mute);font-weight:600}
+.win h3{font:600 22px/1.2 var(--head);color:var(--ink);margin:6px 0 6px}
+.win p{color:var(--mute);margin:0 0 12px;font-size:15px;line-height:1.5}
+.wstat{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 4px}.wstat b{font:700 24px var(--head);color:var(--blue)}.wstat span{color:var(--mute);font-size:14px}
+.wwhen{display:block;font-size:12.5px;color:#8C94A3;margin:0 0 14px}
+.wsrc{color:#8C94A3;font-size:13px;line-height:1.5;margin:18px 0 0}
+/* ---- leads ---- */
+.lconf{margin:6px 0 0;font-size:13.5px;color:#8C94A3}.s-signed .lconf{color:#1F7A3A}
+.lfun{grid-template-columns:repeat(5,1fr)!important}
+@media (max-width:480px){.lfun{grid-template-columns:repeat(3,1fr)!important}}
 </style>
 </head>
 <body>
