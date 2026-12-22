@@ -1144,6 +1144,7 @@ body.ob-preview .obstick{bottom:64px}
 .hc.hcsign{background:var(--blue);border-color:var(--blue)}.hc.hcsign b,.hc.hcsign em,.hc.hcsign i{color:#fff!important}.hc.hcsign em{opacity:.85}.hc.hcsign svg *{stroke:#fff}
 .hubs .ob-1099-only>.hgh,.hubs .ob-signed-only>.hgh{margin-top:44px}
 .sgsig .sgsvg{display:block;height:54px;width:auto;max-width:100%}
+.sgsig.sgpend{font:600 13px/1.4 'Hanken Grotesk',system-ui,sans-serif;color:#556070;display:inline-block;border:1px dashed #C9CFD9;border-radius:8px;padding:10px 12px;margin:8px 0 4px}
 /* ================= Rep dashboard (after signing) ================= */
 .dash{padding:clamp(32px,5vw,60px) 0 80px}
 .dhero{text-align:center;margin-bottom:28px}
@@ -2310,7 +2311,7 @@ calendly.com/steve-localairegistry</div>
 
 <script>(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll('.rv,.an').forEach(function(el){io.observe(el)});
 document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.t).innerText.replace(/\u00a0/g,' ');var l=b.textContent;function ok(){b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent=l;b.classList.remove('ok')},1800)}if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){})}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}})})})();</script>
-<script src="../terms.js?v=1b18382b"></script>
+<script src="../terms.js?v=ae6c81f4"></script>
 <script src="../ob.js?v=c668cc7d"></script>
 <script>/* LAIR open tracking */(function(){var team=false;try{if(/[?&]team=1/.test(location.search))localStorage.setItem('lair_team','1');team=localStorage.getItem('lair_team')==='1';}catch(e){}if(team||location.hostname.indexOf('localairegistry.com')<0)return;var s='salesops-join-playbook';try{(new Image()).src='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec?p='+encodeURIComponent(s)+'&e=open&t='+(+new Date());}catch(e){}})();</script>
 </body>
