@@ -26,6 +26,8 @@ window.OBIcon = window.OBIcon || function () { return ""; };
     if (tab === 'near') loadNear();
     if (tab === 'kit') drawCreatives();
     if (tab === 'pay' && window.OBPay) OBPay($('payroot'), ME);
+    if (tab === 'pay') payPipe();
+    if (tab === 'account') signinCard();
     if (tab === 'training' && window.OBTrain) OBTrain.mount($('academy'), ME);
     if (tab === 'links') loadLeads();
     if (tab === 'wins') drawWins();
@@ -102,7 +104,7 @@ window.OBIcon = window.OBIcon || function () { return ""; };
       var pct = sc.nx ? Math.round((sc.xp - sc.lv[0]) / (sc.nx[0] - sc.lv[0]) * 100) : 100;
       lvl.innerHTML = '<span class="lvi">' + sc.lv[2] + '</span><span class="lvt"><b>' + sc.lv[1] + '</b><em>' + sc.xp.toLocaleString() + ' points' + (sc.nx ? ' \u00b7 ' + (sc.nx[0] - sc.xp) + ' to ' + sc.nx[1] : ' \u00b7 top level') + '</em><span class="lvbar"><i style="width:' + pct + '%"></i></span></span><button type="button" class="lvl2" data-goalset><b>' + (ME.goal ? reachedWeek() + ' of ' + ME.goal : 'Set') + '</b><em>' + (ME.goal ? 'owners this week' : 'your number this week') + '</em></button>';
     }
-    if (LASTXP != null && sc.xp > LASTXP) xpToast('+' + (sc.xp - LASTXP) + ' points' + (sc.lv[1] !== LASTLV ? ' \u00b7 You\u2019re now a ' + sc.lv[1] + '! ' + sc.lv[2] : ' '));
+    if (LASTXP != null && sc.xp > LASTXP) xpToast('+' + (sc.xp - LASTXP) + ' points' + (sc.lv[1] !== LASTLV ? ' \u00b7 You\u2019re now a ' + sc.lv[1] + '!' : ''));
     LASTXP = sc.xp; LASTLV = sc.lv[1];
   }
   var LASTLV = null, LEADN = 0;
@@ -458,6 +460,82 @@ window.OBIcon = window.OBIcon || function () { return ""; };
       post('ob-profile', body).then(function (j) { ME.profile = j.profile; ME.phone = j.phone; b.textContent = 'Saved'; drawn = false; nearLoaded = false; NEAR = null; checks(); renderLinks(); linkedin(); setTimeout(function () { b.textContent = 'Save'; b.disabled = false; }, 1400); })
         .catch(function (x) { $('a_err').textContent = x.message; b.textContent = 'Save'; b.disabled = false; });
     };
+  }
+
+  /* ---------- Message Marcus: the same conversation as texts, so he remembers both ---------- */
+  var MC = { open: false, msgs: [], busy: false, t: null };
+  function mcSeen() { try { return localStorage.getItem('marcus_seen') || ''; } catch (e) { return ''; } }
+  function mcMark() { var l = MC.msgs[MC.msgs.length - 1]; if (l) try { localStorage.setItem('marcus_seen', l.at); } catch (e) {} mcDot(); }
+  function mcDot() { var b = $('mcbtn'); if (!b) return; var l = MC.msgs.filter(function (m) { return !m.me; }).pop(); b.classList.toggle('new', !!(l && l.at > mcSeen() && !MC.open)); }
+  function mcLoad() { return post('ob-marcus', { action: 'list' }).then(function (j) { MC.msgs = j.messages || []; if (MC.open) { mcDraw(); mcMark(); } else mcDot(); }).catch(function () {}); }
+  function mcLink(s) { return esc(s).replace(/\b((?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:localairegistry|lumiscognition)\.com(?:\/[^\s<]*)?)/gi, function (u) { var h = /^https?:/i.test(u) ? u : 'https://' + u; return '<a href="' + h + '" target="_blank" rel="noopener">' + u + '</a>'; }); }
+  function mcDraw() {
+    var box = $('mclist'); if (!box) return;
+    var last = '';
+    box.innerHTML = (MC.msgs.length ? '' : '<p class="mcempty">Ask Marcus anything: what to say to an owner, how to handle a pushback, what to do next. He remembers your texts too.</p>') + MC.msgs.map(function (m) {
+      var d = new Date(m.at).toDateString(), sep = d !== last ? '<p class="mcday">' + new Date(m.at).toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }) + '</p>' : ''; last = d;
+      return sep + '<div class="mcb ' + (m.me ? 'me' : 'him') + '"><p>' + mcLink(m.text).replace(/\n/g, '<br>') + '</p><time>' + new Date(m.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + (m.ch === 'text' ? ' \u00b7 by text' : '') + (m.team ? ' \u00b7 from the team' : '') + '</time></div>';
+    }).join('') + (MC.busy ? '<div class="mcb him typing"><p><i></i><i></i><i></i></p></div>' : '');
+    box.scrollTop = box.scrollHeight;
+  }
+  function mcOpen(v) {
+    MC.open = v; var pn = $('mcpanel'); if (!pn) return;
+    pn.hidden = !v; document.body.classList.toggle('mc-on', v);
+    if (v) { mcDraw(); mcLoad(); mcMark(); setTimeout(function () { var i = $('mcin'); if (i && innerWidth > 760) i.focus(); }, 50); clearInterval(MC.t); MC.t = setInterval(mcLoad, 30000); track('click', { text: 'Opened Marcus chat', sec: 'marcus' }); }
+    else clearInterval(MC.t);
+    mcDot();
+  }
+  function mcMount() {
+    if ($('mcbtn') || OB.preview) return;
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'mcbtn'; b.className = 'mcbtn'; b.setAttribute('aria-label', 'Message Marcus');
+    b.innerHTML = '<span class="mcav">M</span><span class="mct">Message Marcus</span>';
+    var pn = document.createElement('section'); pn.id = 'mcpanel'; pn.className = 'mcpanel'; pn.hidden = true; pn.setAttribute('aria-label', 'Chat with Marcus');
+    pn.innerHTML = '<header><span class="mcav">M</span><div><b>Marcus Hale</b><span>Your coach. Same chat as your texts.</span></div><button type="button" class="mcx" id="mcx" aria-label="Close">\u00d7</button></header><div class="mclist" id="mclist" aria-live="polite"></div>' +
+      '<form id="mcform" class="mcform"><textarea id="mcin" rows="1" maxlength="1500" placeholder="Message Marcus" aria-label="Message Marcus"></textarea><button type="submit" class="cta">Send</button></form>';
+    document.body.appendChild(b); document.body.appendChild(pn);
+    b.onclick = function () { mcOpen(!MC.open); };
+    $('mcx').onclick = function () { mcOpen(false); };
+    var inp = $('mcin');
+    inp.addEventListener('input', function () { inp.style.height = 'auto'; inp.style.height = Math.min(140, inp.scrollHeight) + 'px'; });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && innerWidth > 760) { e.preventDefault(); $('mcform').requestSubmit(); } });
+    $('mcform').addEventListener('submit', function (e) {
+      e.preventDefault(); var text = inp.value.trim(); if (!text || MC.busy) return;
+      MC.msgs.push({ at: new Date().toISOString(), me: true, text: text, ch: 'app' }); MC.busy = true; inp.value = ''; inp.style.height = 'auto'; mcDraw();
+      post('ob-marcus', { action: 'send', text: text }).then(function (j) { MC.busy = false; MC.msgs = j.messages || MC.msgs; mcDraw(); mcMark(); })
+        .catch(function (x) { MC.busy = false; MC.msgs.push({ at: new Date().toISOString(), me: false, text: x.message, ch: 'app' }); mcDraw(); });
+    });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && MC.open) mcOpen(false); });
+    mcLoad();
+  }
+
+  /* ---------- sign in with Google (Account tab) ---------- */
+  function signinCard() {
+    var el = $('asignin'); if (!el || !ME || OB.preview) return;
+    if (ME.google_login) { el.innerHTML = '<div class="lgm on"><div><b>You sign in with Google</b><span>' + esc(ME.google_login) + '. Your old personal link no longer opens your account.</span></div><button type="button" class="lgbtn" id="asout">Sign out of this device</button></div>'; return; }
+    el.innerHTML = '<div class="lgm"><div><b>Sign in with Google from now on</b><span>Safer than your personal link. Once you do, the link stops working, so nobody you forwarded it to can get in. Use your @localairegistry.com account.</span></div><div id="agbtn"></div><p class="lmiss" id="agerr" role="alert"></p></div>';
+    OB.googleButton($('agbtn'), function (j) { if (j && j.t) { xpToast('Done. You sign in with Google now.'); setTimeout(function () { OB.signedIn(j); }, 900); } else $('agerr').textContent = (j && j.error) || 'That didn\u2019t work. Try again.'; });
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('#asout')) return;
+    post('ob-rep-signout', {}).catch(function () {}).then(function () { try { localStorage.removeItem('ob_t'); localStorage.removeItem('ob_me'); localStorage.removeItem('ob_state'); } catch (x) {} location.href = location.pathname; });
+  });
+
+  /* ---------- Pay: what the rep's open pipeline is worth to them, from their own terms ---------- */
+  var ODDS = { talked: 0.1, intro: 0.1, booked: 0.25, proposal: 0.4, nego: 0.6 };
+  function payPipe() {
+    var el = $('paypipe'); if (!el || !ME) return;
+    var go = function () {
+      var tt = window.OBTerms ? OBTerms.clean(ME.terms || {}) : {}, rate = window.OBTerms ? OBTerms.total(tt) : 5, bonus = Number(tt.bonus_team) || 0;
+      var open = (LEADS || []).filter(function (l) { return OPEN.indexOf(l.stage) >= 0; }), priced = open.filter(function (l) { return lval(l) > 0; });
+      if (!open.length) { el.innerHTML = ''; return; }
+      var all = priced.reduce(function (a, l) { return a + lval(l) * rate / 100; }, 0), likely = priced.reduce(function (a, l) { return a + lval(l) * rate / 100 * (ODDS[l.stage] || 0); }, 0);
+      var top = priced.slice().sort(function (a, b) { return lval(b) - lval(a); }).slice(0, 3);
+      el.innerHTML = '<div class="ppipe"><span class="ppe">Your pipeline, paid to you</span><div class="ppn"><div><b>' + money(all) + '<small>/mo</small></b><em>if every open deal signs</em></div><div><b>' + money(likely) + '<small>/mo</small></b><em>likely, by stage</em></div>' +
+        (bonus ? '<div><b>' + money(bonus * priced.length) + '</b><em>in 3-month bonuses</em></div>' : '') + '</div>' +
+        '<p>' + rate + '% of ' + priced.length + ' priced deal' + (priced.length === 1 ? '' : 's') + (open.length > priced.length ? '. ' + (open.length - priced.length) + (open.length - priced.length === 1 ? ' more has' : ' more have') + ' no value yet: add one in the lead\u2019s account profile.' : '.') +
+        (top.length ? ' Biggest: ' + top.map(function (l) { return esc(l.business) + ' (' + money(lval(l) * rate / 100) + '/mo to you)'; }).join(', ') + '.' : '') + '</p></div>';
+    };
+    if (LEADS) go(); else post('ob-lead', { action: 'list' }).then(function (j) { LEADS = j.leads || []; LEADN = LEADS.length; go(); }).catch(function () {});
   }
 
   /* ---------- leads ---------- */
@@ -1005,7 +1083,7 @@ window.OBIcon = window.OBIcon || function () { return ""; };
   OB.onMe(function (me) {
     if (!me.signed || !$('dtabs')) return;
     ME = me;
-    stats(); checks(); renderLinks(); linkedin(); account(); teamCard(); pwaStart();
+    stats(); checks(); renderLinks(); linkedin(); account(); teamCard(); pwaStart(); signinCard(); mcMount();
     post('ob-lead', { action: 'list' }).then(function (j) { LEADS = j.leads || []; LEADN = LEADS.length; checks(); }).catch(function () {});
     board();
     show((location.hash || '#home').slice(1));
