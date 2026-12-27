@@ -1909,6 +1909,27 @@ section.on .pw-okp{stroke-dasharray:90;stroke-dashoffset:90;animation:pwDraw .45
 @media (prefers-reduced-motion:reduce){.mcb.typing i{animation:none}}
 .lsec h3 .laud{float:right;font:700 13px/1 var(--text);color:#fff;background:var(--blue);padding:7px 12px;border-radius:999px;text-decoration:none;text-transform:none;letter-spacing:0}
 .lsec h3 .laud:hover{filter:brightness(1.1)}
+.lsec h3 .laud.lock{background:#EEF1F5;color:#46526A;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.lsec h3 .laud.lock .oi{width:14px;height:14px}
+.laudlock{border:1px solid #E3E7EE;background:#FAFBFC;border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.laudlock b{display:block;font-size:15px;margin-bottom:8px}
+.laudlock ul{list-style:none;margin:0 0 10px;padding:0}
+.laudlock li{position:relative;padding:4px 0 4px 26px;font-size:14.5px;color:#46526A}
+.laudlock li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;border:2px solid #C5CCD8;box-sizing:border-box}
+.laudlock li.ok{color:#1B2433}.laudlock li.ok::before{background:#12B76A;border-color:#12B76A}
+.laudlock li.ok::after{content:"";position:absolute;left:5px;top:9px;width:6px;height:3px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.laudlock p{margin:0}
+/* Audit practice with Marcus: screens in the chat, the header button and the Training card */
+.mcb.wide{max-width:92%}
+.mcimg{display:block;margin-top:6px;border-radius:12px;overflow:hidden;border:1px solid #E3E7EE;background:#fff}
+.mcimg img{display:block;width:100%;height:auto}
+.mcdemo{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--blue)}
+.mcprac{border:1px solid #E3E7EE;background:#fff;color:#0B1A2E;border-radius:999px;padding:7px 11px;font:600 12.5px/1 var(--text);cursor:pointer;white-space:nowrap}
+.mcprac:hover{border-color:var(--blue);color:var(--blue)}
+.tprac{display:flex;flex-direction:column;gap:4px;width:100%;margin:0 0 14px;text-align:left;border:1px solid #CFDAF8;border-radius:18px;padding:18px 20px;background:#F3F6FE;color:#0B1A2E;cursor:pointer;font:inherit}
+.tprac b{font-size:17px}.tprac span:last-child{color:#46526A;font-size:14.5px;line-height:1.45}
+.tprac:hover{border-color:var(--blue)}
+@media (max-width:760px){.mcprac{padding:7px 9px;font-size:12px}}
 .tc .wrap.wide{max-width:1120px}
 .gatebox{max-width:420px;margin:30px auto 0;display:flex;flex-direction:column;align-items:center;gap:14px}
 .pcform,.inv{display:flex;flex-direction:column;gap:12px;width:100%;text-align:left}
@@ -2465,6 +2486,7 @@ body.ib-on{background:#F4F5F7;overflow:hidden}
 .mmem dt{color:#7A8494}.mmem dd{margin:0;color:#1B2433}
 @media (max-width:560px){.mmem dl{grid-template-columns:1fr}.mmem dd{margin-bottom:4px}}
 .mmem.cold summary{color:#B42318}
+.maud{margin:0;padding:0 12px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.maud span{color:#7A8494;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -2632,7 +2654,7 @@ body.ib-on{background:#F4F5F7;overflow:hidden}
 
 </script>
 <script src="join/terms.js?v=ae6c81f4"></script>
-<script src="team.js?v=4be6a528"></script>
+<script src="team.js?v=bd0bc4b4"></script>
 <script>/* LAIR open tracking */(function(){var team=false;try{if(/[?&]team=1/.test(location.search))localStorage.setItem('lair_team','1');team=localStorage.getItem('lair_team')==='1';}catch(e){}if(team||location.hostname.indexOf('localairegistry.com')<0)return;var s='salesops-team';try{(new Image()).src='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec?p='+encodeURIComponent(s)+'&e=open&t='+(+new Date());}catch(e){}})();</script>
 </body>
 </html>
