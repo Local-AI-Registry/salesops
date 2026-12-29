@@ -2154,7 +2154,7 @@ section.on .pw-okp{stroke-dasharray:90;stroke-dashoffset:90;animation:pwDraw .45
 .tc .stepbar i.on{background:#1F4FE0}
 .tc .step{display:flex;flex-direction:column;gap:12px}
 .tc .step[hidden]{display:none!important}
-.tc .kinds{display:flex;flex-direction:column;gap:10px}
+.tc .kh{margin:6px 0 0;font-size:15px;font-weight:600;color:#0B1A2E}.tc .kh:not(:first-child){margin-top:14px}.tc .kinds{display:flex;flex-direction:column;gap:10px}
 .tc .kind{text-align:left;border:1.5px solid #E4E8EE;background:#fff;border-radius:16px;padding:14px 16px 14px 46px;position:relative;cursor:pointer;font:inherit;color:#0B1A2E}
 .tc .kind:before{content:'';position:absolute;left:16px;top:17px;width:18px;height:18px;border-radius:50%;border:2px solid #C5CDD8}
 .tc .kind.on{border-color:#1F4FE0;background:#F4F7FE}
@@ -2574,10 +2574,13 @@ body:has(#vagents:not([hidden])) .ib .fab{display:none!important}
           <div class="step" data-step="2" hidden>
             <p class="cs">Pick a starting plan. You can change any number on the next step or from the review, within the allowed&nbsp;limits.</p>
             <div class="kinds">
+              <p class="kh">New: they get an agreement to&nbsp;sign</p>
               <button type="button" class="kind" data-preset="asc"><b>Associate Practice Growth Partner</b><span>2.5% every month. $250 on day 91, or $1,000 if they close&nbsp;it.</span></button>
               <button type="button" class="kind on" data-preset="reg"><b>Practice Growth Partner</b><span>5% every month. $500 on day 91, or $1,500 if they close&nbsp;it.</span></button>
               <button type="button" class="kind" data-preset="sen"><b>Senior Practice Growth Partner</b><span>5% every month. $750 on day 91, or $2,000 if they close&nbsp;it.</span></button>
-              <button type="button" class="kind" data-preset="k555"><b>Already signed: 5 / 5 / 5</b><span>Keeps their current deal. 5% to refer, 10% to refer and meet, 15% for the full&nbsp;close.</span></button>
+              <button type="button" class="kind" data-preset="s555"><b>5 / 5 / 5</b><span>5% to source the lead. 5% to run the audit meeting. 5% to close. Paid every&nbsp;month.</span></button>
+              <p class="kh">Already signed: nothing to sign&nbsp;again</p>
+              <button type="button" class="kind" data-preset="k555"><b>Already signed: 5 / 5 / 5</b><span>Keeps their current deal. 5% to source, 5% to run the audit meeting, 5% to&nbsp;close.</span></button>
               <button type="button" class="kind" data-preset="k15"><b>Already signed: flat 15%</b><span>Keeps their current deal. 15% of every payment from clients they&nbsp;refer.</span></button>
               <button type="button" class="kind" data-preset="k5"><b>Already signed: flat 5%</b><span>Keeps their current deal. 5% of every payment from clients they&nbsp;refer.</span></button>
             </div>
@@ -2590,12 +2593,12 @@ body:has(#vagents:not([hidden])) .ib .fab{display:none!important}
           <div class="step" data-step="3" hidden>
             <fieldset class="terms" id="iterms">
               <div class="tsum" id="tsum"></div>
-              <label>Their title<select id="ititlesel"><option>Associate Practice Growth Partner</option><option>Practice Growth Partner</option><option>Senior Practice Growth Partner</option><option>Referral Partner</option><option>Sales Executive</option><option value="__other">Other (type it)</option></select></label>
+              <label>Their title<select id="ititlesel"><option>Associate Practice Growth Partner</option><option>Practice Growth Partner</option><option>Senior Practice Growth Partner</option><option>AI Consultant</option><option>Referral Partner</option><option>Sales Executive</option><option value="__other">Other (type it)</option></select></label>
               <label id="ititlew" hidden>Type their title<input id="ititle" autocomplete="off" maxlength="60" placeholder="Their title"></label>
               <label>They report to<select id="ireports"><option value="Steve Lee, Chief Executive Officer, Local AI Registry">Steve Lee, CEO</option><option value="Aneesh Patel, Co-founder and Chief Executive Officer, Lumis Cognition" selected>Aneesh Patel, CEO of Lumis</option><option value="Bridgette DeBrino, VP of Marketing and Sales">Bridgette DeBrino, VP of Sales</option><option value="Eric Sim, Chief Operating Officer">Eric Sim, COO</option></select></label>
               <details class="tadv"><summary>Change the percentages</summary><div class="tgrid" id="tmain"></div></details>
               <details class="tadv"><summary>Agreement fine print <span class="sm">(already filled in)</span></summary><div class="tgrid" id="tadv"></div></details>
-              <div class="presets" hidden><button type="button" class="pchip" data-preset="asc"></button><button type="button" class="pchip on" data-preset="reg"></button><button type="button" class="pchip" data-preset="sen"></button></div>
+              <div class="presets" hidden><button type="button" class="pchip" data-preset="asc"></button><button type="button" class="pchip on" data-preset="reg"></button><button type="button" class="pchip" data-preset="sen"></button><button type="button" class="pchip" data-preset="s555"></button></div>
             </fieldset>
           </div>
 
@@ -2680,7 +2683,7 @@ body:has(#vagents:not([hidden])) .ib .fab{display:none!important}
 <script src="join/terms.js?v=983fae80"></script>
 <script src="zara/live.js?v=ca14974c"></script>
 <script src="zara/top.js?v=6f628dfc"></script>
-<script src="team.js?v=dcace71a"></script>
+<script src="team.js?v=d2dac6ad"></script>
 <script>/* LAIR open tracking */(function(){var team=false;try{if(/[?&]team=1/.test(location.search))localStorage.setItem('lair_team','1');team=localStorage.getItem('lair_team')==='1';}catch(e){}if(team||location.hostname.indexOf('localairegistry.com')<0)return;var s='salesops-team';try{(new Image()).src='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec?p='+encodeURIComponent(s)+'&e=open&t='+(+new Date());}catch(e){}})();</script>
 </body>
 </html>
